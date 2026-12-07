@@ -38,7 +38,7 @@
     soundTherapyPlaying: false,
     guardianCallActive: false,
     bedRegion: JSON.parse(localStorage.getItem('care_bed_region') || '{"x":0.15,"y":0.45,"width":0.70,"height":0.48,"label":"Bed Region (Safe Resting Zone)"}'),
-    showBedOverlay: true
+    showBedOverlay: localStorage.getItem('care_bed_zone_enabled') === 'true'
   };
 
   const WAKE_WORD_ALIASES = [
@@ -1055,7 +1055,7 @@
   // HIGH-ACCURACY DUAL-ENGINE POSTURE & FALL DETECTION SYSTEM
   // (Engine 1: MediaPipe 33-Landmark Neural AI + Engine 2: Adaptive Optical Vision)
   // =========================================================================
-  let cameraPlacementMode = 'desk'; // 'desk' (Laptop/desk cam) or 'room' (Wide full-body view)
+  let cameraPlacementMode = localStorage.getItem('care_camera_mode') || 'room'; // 'desk' (Laptop/desk cam) or 'room' (Wide CCTV/full-body view)
   const btnModeDesk = document.getElementById('btnModeDesk');
   const btnModeRoom = document.getElementById('btnModeRoom');
   const hudEngineTag = document.getElementById('hudEngineTag');
@@ -1075,10 +1075,12 @@
       }
     }
   }
+  updateCameraModeUI();
 
   if (btnModeDesk) {
     btnModeDesk.addEventListener('click', () => {
       cameraPlacementMode = 'desk';
+      localStorage.setItem('care_camera_mode', 'desk');
       updateCameraModeUI();
       playHarmonicChime('success');
       speakText("Switched to Desk and Laptop camera mode. Optimized for sitting and standing at a desk.");
@@ -1087,9 +1089,10 @@
   if (btnModeRoom) {
     btnModeRoom.addEventListener('click', () => {
       cameraPlacementMode = 'room';
+      localStorage.setItem('care_camera_mode', 'room');
       updateCameraModeUI();
       playHarmonicChime('success');
-      speakText("Switched to Full Room camera mode. Optimized for wide whole-body posture monitoring.");
+      speakText("Switched to Full Room CCTV camera mode. Optimized for wide whole-body fall and posture monitoring.");
     });
   }
 
@@ -1097,6 +1100,35 @@
   // OPENCV BED DETECTION & SLEEPING / RESTING CLASSIFICATION (TABLE 7.1)
   // =========================================================================
   const btnAutoDetectBed = document.getElementById('btnAutoDetectBed');
+  const btnToggleBedZone = document.getElementById('btnToggleBedZone');
+
+  function updateBedZoneUI() {
+    if (!btnToggleBedZone) return;
+    if (state.showBedOverlay) {
+      btnToggleBedZone.innerHTML = '<span>🛏️</span><span>Bed Zone: ON</span>';
+      btnToggleBedZone.style.background = 'rgba(14, 165, 233, 0.25)';
+      btnToggleBedZone.style.borderColor = '#38bdf8';
+      btnToggleBedZone.style.color = '#ffffff';
+    } else {
+      btnToggleBedZone.innerHTML = '<span>🛏️</span><span>Bed Zone: OFF</span>';
+      btnToggleBedZone.style.background = '#1e293b';
+      btnToggleBedZone.style.borderColor = '#475569';
+      btnToggleBedZone.style.color = '#94a3b8';
+    }
+  }
+  updateBedZoneUI();
+
+  if (btnToggleBedZone) {
+    btnToggleBedZone.addEventListener('click', () => {
+      state.showBedOverlay = !state.showBedOverlay;
+      localStorage.setItem('care_bed_zone_enabled', String(state.showBedOverlay));
+      updateBedZoneUI();
+      playHarmonicChime('success');
+      speakText(state.showBedOverlay
+        ? "Bed safe zone enabled. Lying inside the blue box will be treated as safe resting."
+        : "Bed safe zone disabled. Floor falls anywhere in the room will trigger an immediate fall alert.");
+    });
+  }
 
   function drawBedRegionOverlay(ctx, w, h, bed) {
     if (!bed || !state.showBedOverlay) return;
@@ -1139,6 +1171,7 @@
   }
 
   function checkPointInBed(nx, ny) {
+    if (!state.showBedOverlay) return false;
     const bed = state.bedRegion;
     if (!bed) return false;
     const bx = bed.x || 0.15;
@@ -1176,6 +1209,9 @@
       if (data.success && data.bed_region) {
         state.bedRegion = data.bed_region;
         localStorage.setItem('care_bed_region', JSON.stringify(data.bed_region));
+        state.showBedOverlay = true;
+        localStorage.setItem('care_bed_zone_enabled', 'true');
+        updateBedZoneUI();
         playHarmonicChime('success');
         speakText("Bed region automatically detected with OpenCV and calibrated for safe resting.");
       }
@@ -1251,6 +1287,8 @@
   let headHistory = []; // { y, x, time }
   let velocityHistory = []; // { velY, velX }
   let floorImmobilityFrames = 0; // Counts frames sustained in floor collapse
+  let floorFallStartTime = 0;    // Timestamp (ms) when floor collapse posture began
+  const FALL_HOLD_MS = 1500;     // 1.5 seconds sustained floor posture (FPS-independent for mobile & CCTV)
   const IMMOBILITY_THRESHOLD = 45; // 1.5 seconds at 30 FPS of sustained floor collapse
   let sittingVoteCount = 0;
   let standingVoteCount = 0;
@@ -1395,25 +1433,61 @@
 
           // -----------------------------------------------------------------
           // OPENCV BED REGION & SLEEPING / RESTING CLASSIFICATION (TABLE 7.1)
-          // Distinguishes safe bed sleeping/resting from an actual floor fall!
+          // Only active when Bed Safe Zone is explicitly enabled/detected!
           // -----------------------------------------------------------------
           const midBodyX = (midShoulder.x + midHip.x) / 2;
           const midBodyY = (midShoulder.y + midHip.y) / 2;
-          const isLyingInBed = (torsoAngle < 50 || headY > 0.40) && (checkPointInBed(midBodyX, midBodyY) || checkPointInBed(midHip.x, midHip.y));
+          const isLyingInBed = state.showBedOverlay &&
+            (torsoAngle < 55 || headY > 0.42) &&
+            (checkPointInBed(midBodyX, midBodyY) || checkPointInBed(midHip.x, midHip.y));
+
+          // Compute full-body bounding box from visible landmarks (handles CCTV foreshortening!)
+          let minLX = 1, maxLX = 0, minLY = 1, maxLY = 0;
+          [0, 11, 12, 23, 24, 25, 26, 27, 28].forEach((idx) => {
+            const p = lm[idx];
+            if (p && (p.visibility === undefined || p.visibility > 0.25)) {
+              if (p.x < minLX) minLX = p.x;
+              if (p.x > maxLX) maxLX = p.x;
+              if (p.y < minLY) minLY = p.y;
+              if (p.y > maxLY) maxLY = p.y;
+            }
+          });
+          const bodyW = Math.max(0.01, maxLX - minLX);
+          const bodyH = Math.max(0.01, maxLY - minLY);
+          const headToHipDy = midHip.y - headY;
 
           // -----------------------------------------------------------------
-          // APPLE MULTI-TIER FALL INVARIANT:
-          // A fall CANNOT occur while an upright face is actively present!
-          // Real fall requires:
-          // 1) Severe floor breach: headY > 0.72 OR torsoAngle < 35° on floor
-          // 2) Complete loss of upright face
-          // 3) Sustained floor immobility for 1.5 seconds (45 consecutive frames)
+          // MULTI-ANGLE CCTV + APPLE FALL INVARIANT:
+          // Catches:
+          // 1) Horizontal / Sideways Floor Fall: torsoAngle < 48° & low in frame
+          // 2) CCTV Perspective / Towards-Camera Fall (like floor collapse):
+          //    headY > 0.48, midHip.y > 0.58, and foreshortened torso or wide body aspect
+          // 3) Severe Floor Drop: headY > 0.66 or rapid drop > 0.18
           // -----------------------------------------------------------------
-          const isSevereFloorBreach = (!isLyingInBed && !isFaceConsciousAndActive && (headY > 0.72 || (torsoAngle < 35 && midShoulder.y > 0.60))) ||
-                                     (!isLyingInBed && !isFaceConsciousAndActive && dropDeltaY > 0.22 && headY > 0.68);
+          const isHorizontalFall = (torsoAngle < 48 && midShoulder.y > 0.42 && midHip.y > 0.50);
+          const isForeshortenedFloorFall = (
+            headY > 0.48 &&
+            midHip.y > 0.58 &&
+            (torsoDy < 0.17 || bodyW > bodyH * 0.82 || headToHipDy < 0.22)
+          );
+          const isSevereLowFloorFall = (headY > 0.66) || (dropDeltaY > 0.18 && headY > 0.56);
+
+          // Intentional desk leaning only suppresses non-horizontal posture in Desk Cam mode
+          const suppressForDeskLean = (
+            cameraPlacementMode === 'desk' &&
+            isFaceConsciousAndActive &&
+            !isHorizontalFall &&
+            !isForeshortenedFloorFall &&
+            headY < 0.64
+          );
+
+          const isSevereFloorBreach = !isLyingInBed && !suppressForDeskLean && (
+            isHorizontalFall || isForeshortenedFloorFall || isSevereLowFloorFall
+          );
 
           if (isLyingInBed) {
             floorImmobilityFrames = 0;
+            floorFallStartTime = 0;
             sittingVoteCount = 0;
             standingVoteCount = 0;
             walkingVoteCount = 0;
@@ -1421,6 +1495,9 @@
             if (state.currentPose !== 'resting') setPosture('resting');
             classifiedPose = 'resting';
           } else if (isSevereFloorBreach) {
+            if (!floorFallStartTime) floorFallStartTime = Date.now();
+            const fallElapsedMs = Date.now() - floorFallStartTime;
+            const fallPct = Math.min(100, Math.round((fallElapsedMs / FALL_HOLD_MS) * 100));
             floorImmobilityFrames++;
             sittingVoteCount = 0;
             standingVoteCount = 0;
@@ -1428,20 +1505,21 @@
 
             if (appleFaceBox) {
               appleFaceBox.color = '#ef4444';
-              appleFaceBox.label = `⚠️ VERIFYING FLOOR IMMOBILITY (${Math.round((floorImmobilityFrames / IMMOBILITY_THRESHOLD) * 100)}%)`;
+              appleFaceBox.label = `⚠️ FLOOR FALL DETECTED (${fallPct}%)`;
             }
 
-            // Must be immobilized on floor for 1.5 seconds (45 frames) before alerting!
-            if (floorImmobilityFrames >= IMMOBILITY_THRESHOLD && !state.fallAlertActive && !isVerifyingFall) {
-              initiateFallVerificationProtocol('Living Room (MediaPipe AI)');
+            // Trigger after 1.5 seconds on floor (FPS-independent for mobile & CCTV)
+            if (fallElapsedMs >= FALL_HOLD_MS && !state.fallAlertActive && !isVerifyingFall) {
+              initiateFallVerificationProtocol('Room Camera (MediaPipe AI)');
               classifiedPose = 'fall';
             }
           } else {
-            // Voluntary movements (leaning, sitting, working): RESET IMMOBILITY COUNTER
+            // Voluntary movements (standing, walking, upright sitting): RESET FALL TIMER
             floorImmobilityFrames = Math.max(0, floorImmobilityFrames - 3);
+            if (floorImmobilityFrames === 0) floorFallStartTime = 0;
 
-            // Auto-cancel verification if face is confirmed upright & conscious!
-            if (isVerifyingFall && isFaceConsciousAndActive) {
+            // Auto-cancel verification if person stands/sits upright & conscious!
+            if (isVerifyingFall && isFaceConsciousAndActive && headY < 0.48) {
               cancelFallVerification(true);
             }
 

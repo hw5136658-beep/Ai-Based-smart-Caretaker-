@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart Caretaker - AI Based Elder Care Platform</title>
-  <link rel="stylesheet" href="style.css?v=3.8.3">
+  <link rel="stylesheet" href="style.css?v=4.2.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -422,6 +422,10 @@
               <button class="btn-action-secondary" id="btnAutoDetectBed" title="Run OpenCV Automatic Bed Detection on camera feed to distinguish sleeping from falling" style="background: rgba(14, 165, 233, 0.15); color: #38bdf8; border: 1.5px solid #0284c7; padding: 0.5rem 0.95rem; border-radius: 10px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
                 <span>🛏️</span>
                 <span>Auto-Detect Bed (OpenCV)</span>
+              </button>
+              <button class="btn-action-secondary" id="btnToggleBedZone" title="Toggle Bed Safe Zone ON/OFF (Keep OFF for CCTV floor fall monitoring)" style="background: #1e293b; color: #94a3b8; border: 1.5px solid #475569; padding: 0.5rem 0.95rem; border-radius: 10px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
+                <span>🛏️</span>
+                <span>Bed Zone: OFF</span>
               </button>
               <button class="btn-action-secondary" id="btnCalibrateBackground" title="Calibrate room lighting and baseline background for maximum posture tracking accuracy" style="background: #1e293b; color: #38bdf8; border: 1.5px solid #0284c7; padding: 0.5rem 0.95rem; border-radius: 10px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
                 <span>🎯</span>
@@ -1579,6 +1583,6 @@
     };
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
-  <script src="app.js?v=4.1.0"></script>
+  <script src="app.js?v=4.2.0"></script>
 </body>
 </html>
