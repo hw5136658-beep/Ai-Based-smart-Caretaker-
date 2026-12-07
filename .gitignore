@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+backend/care_taker.db
+backend/alert_logs.json
+scratch/
+.DS_Store
+Thumbs.db

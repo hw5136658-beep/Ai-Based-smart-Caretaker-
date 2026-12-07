@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Caretaker - AI Based Elder Care Platform</title>
+  <link rel="stylesheet" href="style.css?v=3.8.3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Screen 1: Welcome & Login Screen -->
+  <section class="login-full-screen active" id="viewLogin">
+    <div class="login-desktop-modal">
+      <!-- Left Illustration Panel -->
+      <div class="login-left-brand">
+        <div class="brand-top-row">
+          <div class="brand-heart-icon">
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+              <path d="M24 41.5C24 41.5 6 29.5 6 17C6 10.5 11 5.5 17.5 5.5C21 5.5 24 7.5 24 7.5C24 7.5 27 5.5 30.5 5.5C37 5.5 42 10.5 42 17C42 29.5 24 41.5 24 41.5Z" fill="#00875a"/>
+              <path d="M16 26C16 26 20 22 24 22C28 22 32 26 32 26" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+              <path d="M24 16V22" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2>Smart Caretaker</h2>
+            <span>AI Based Elder Care Platform</span>
+          </div>
+        </div>
+
+        <div class="brand-motto">
+          <h3>Stay Safe</h3>
+          <h3>Stay Healthy</h3>
+          <h3>Stay Happy</h3>
+        </div>
+
+        <!-- Elder Couple Illustration -->
+        <div class="couple-art-wrap">
+          <svg viewBox="0 0 340 250" class="couple-svg" width="100%" height="220">
+            <ellipse cx="80" cy="170" rx="80" ry="90" fill="#a7d7b5" opacity="0.6"/>
+            <ellipse cx="260" cy="160" rx="80" ry="90" fill="#a7d7b5" opacity="0.6"/>
+            <ellipse cx="170" cy="200" rx="130" ry="70" fill="#6bb787" opacity="0.7"/>
+
+            <!-- Elder Man (Left) -->
+            <path d="M70 250 L70 160 C70 135 95 125 125 125 C155 125 180 135 180 160 L180 250 Z" fill="#1b4d3e"/>
+            <polygon points="125,135 110,165 125,190 140,165" fill="#f4ede2"/>
+            <ellipse cx="125" cy="95" rx="28" ry="34" fill="#f9d5b8"/>
+            <path d="M96 95 C96 65 110 60 125 60 C140 60 154 65 154 95 C149 72 137 67 125 67 C113 67 101 72 96 95 Z" fill="#e8e8e8"/>
+            <circle cx="115" cy="94" r="8" stroke="#683d28" stroke-width="2.2" fill="none"/>
+            <circle cx="135" cy="94" r="8" stroke="#683d28" stroke-width="2.2" fill="none"/>
+            <line x1="123" y1="94" x2="127" y2="94" stroke="#683d28" stroke-width="2.2"/>
+            <path d="M119 112 Q125 118 131 112" stroke="#8b4513" stroke-width="2" fill="none"/>
+            <path d="M85 250 L85 165 Q85 145 98 145 Q108 145 108 155" stroke="#795548" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+            <!-- Elder Woman (Right) -->
+            <path d="M150 250 L150 170 C150 145 175 135 205 135 C235 135 260 145 260 170 L260 250 Z" fill="#9c27b0"/>
+            <path d="M185 170 L225 170 L215 250 L195 250 Z" fill="#e91e63"/>
+            <ellipse cx="205" cy="105" rx="26" ry="32" fill="#fae0cb"/>
+            <circle cx="233" cy="96" r="13" fill="#e0e0e0"/>
+            <path d="M178 105 C178 75 190 70 205 70 C220 70 232 75 232 105 C228 82 217 76 205 76 C193 76 182 82 178 105 Z" fill="#e0e0e0"/>
+            <circle cx="197" cy="104" r="7.5" stroke="#880e4f" stroke-width="2" fill="none"/>
+            <circle cx="213" cy="104" r="7.5" stroke="#880e4f" stroke-width="2" fill="none"/>
+            <line x1="204.5" y1="104" x2="205.5" y2="104" stroke="#880e4f" stroke-width="2"/>
+            <path d="M200 120 Q205 125 210 120" stroke="#8b4513" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Login Form Panel -->
+      <div class="login-right-form">
+        <div class="login-form-box">
+          <h2>Welcome Back</h2>
+          <p class="login-hint">Please sign in to access your elder care dashboard</p>
+
+          <form id="desktopLoginForm">
+            <div class="form-input-wrap">
+              <span class="icon">👤</span>
+              <input type="text" id="loginUsername" placeholder="Username" value="elder" required>
+            </div>
+
+            <div class="form-input-wrap">
+              <span class="icon">🔒</span>
+              <input type="password" id="loginPassword" placeholder="Password" value="1234" required>
+            </div>
+
+            <button type="submit" class="btn-login-main" id="desktopLoginSubmitBtn" onclick="if(window.doSmartLogin){window.doSmartLogin(event);}">
+              <span>Login to Smart Caretaker →</span>
+            </button>
+          </form>
+
+          <div class="demo-login-pill" id="demoLoginPill" title="Click to auto-fill demo credentials">
+            <div class="pill-top">
+              <span>💡</span>
+              <strong>Demo Login Credentials</strong>
+            </div>
+            <div class="pill-cred">Username: <strong>elder</strong> &nbsp;|&nbsp; Password: <strong>1234</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       DESKTOP PLATFORM MAIN INTERFACE (Sidebar + Widescreen Views)
+       ========================================================================= -->
+  <div class="desktop-app-container" id="desktopAppContainer" style="display: none;">
+
+    <!-- Top Desktop Navigation Header -->
+    <header class="desktop-top-header">
+      <div class="top-header-left">
+        <div class="desktop-brand-logo">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="#00875a">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span class="logo-title">Smart Caretaker</span>
+          <span class="logo-badge">Elder Care AI</span>
+        </div>
+      </div>
+
+      <!-- Center Status / Live Time & Weather -->
+      <div class="top-header-center">
+        <div class="status-chip time-chip clickable" id="headerTimeChip" title="Click to view daily schedule">
+          <span class="chip-icon">⏰</span>
+          <span id="headerLiveTime">10:45 AM</span>
+        </div>
+        <div class="status-chip date-chip clickable" id="headerDateChip" title="Click to view daily schedule">
+          <span class="chip-icon">📅</span>
+          <span id="headerLiveDate">Tue, Sep 22, 2026</span>
+        </div>
+        <div class="status-chip weather-chip clickable" id="weatherChip" title="Click to view health & weather advisory">
+          <span class="chip-icon">⛅</span>
+          <span id="headerWeatherText">25°C, Pleasant</span>
+        </div>
+      </div>
+
+      <!-- Right Header Actions -->
+      <div class="top-header-right">
+        <!-- Gemini Live Immersive Voice Mode Launch Button -->
+        <button class="gemini-live-header-btn" id="headerGeminiLiveBtn" title="Launch Gemini Live real-time conversational voice mode (barge-in & live audio)">
+          <span class="gemini-sparkle-icon">✨</span>
+          <span>Gemini Live</span>
+        </button>
+
+        <!-- Ariea Voice Assistant Status Indicator & Quick Trigger -->
+        <button class="voice-status-pill clickable" id="voiceStatusPill" title="Click to start microphone or test Ariea Voice">
+          <span class="glow-orb-dot"></span>
+          <span class="pill-label" id="headerVoiceLabel">Ariea Active ("Ariea")</span>
+        </button>
+
+        <a href="/caregiver.html" target="_blank" class="caregiver-nav-link-btn" id="headerCaregiverMonitorBtn" title="Open Caregiver Live Alert Monitor (Works locally on any phone/PC with zero third-party tools)" style="background: rgba(2, 132, 199, 0.15); border: 1.5px solid #0284c7; color: #38bdf8; text-decoration: none; padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s ease;">
+          <span>🚨 Caregiver Alert Hub ↗</span>
+        </a>
+
+        <button class="emergency-sos-btn" id="headerSosBtn" title="Trigger Instant Emergency SOS">
+          🚨 SOS Alert
+        </button>
+
+        <!-- Profile Chip -->
+        <div class="user-profile-badge clickable" id="headerProfileBadge" title="View Ramesh's profile & guardian care network">
+          <div class="user-avatar-mini">R</div>
+          <div class="user-meta">
+            <strong>Ramesh Gowda</strong>
+            <small>Healthy • 72 Yrs</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Desktop Workspace Body (Sidebar + Content Pages) -->
+    <div class="desktop-workspace">
+
+      <!-- Left Navigation Sidebar -->
+      <aside class="desktop-sidebar">
+        <nav class="sidebar-nav">
+          <button class="side-nav-item active" data-page="viewDashboard">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Dashboard</span>
+          </button>
+
+          <button class="side-nav-item" data-page="viewMonitoring">
+            <span class="nav-icon">📷</span>
+            <span class="nav-label">AI Motion & Fall Tracking</span>
+          </button>
+
+          <button class="side-nav-item" data-page="viewReminders">
+            <span class="nav-icon">⏰</span>
+            <span class="nav-label">Reminders & Schedule</span>
+          </button>
+
+          <button class="side-nav-item" data-page="viewAssistant">
+            <span class="nav-icon">🤖</span>
+            <span class="nav-label">Ariea AI Care Assistant</span>
+          </button>
+
+          <button class="side-nav-item" data-page="viewMusic">
+            <span class="nav-icon">🎵</span>
+            <span class="nav-label">Songs & YouTube</span>
+          </button>
+
+          <button class="side-nav-item" data-page="viewShayari">
+            <span class="nav-icon">📜</span>
+            <span class="nav-label">News & Shayaris</span>
+          </button>
+
+          <button class="side-nav-item" data-page="viewProfile">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">Health & Guardians</span>
+          </button>
+        </nav>
+
+        <!-- Sidebar Bottom Settings & Logout -->
+        <div class="sidebar-bottom">
+          <button class="sidebar-action-btn" id="sideSettingsBtn">
+            <span>⚙️</span>
+            <span>Settings</span>
+          </button>
+          <button class="sidebar-action-btn logout-btn" id="sideLogoutBtn">
+            <span>🚪</span>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Desktop Content Area -->
+      <main class="desktop-content-area">
+
+        <!-- ===================================================================
+             VIEW 1: DESKTOP DASHBOARD
+             =================================================================== -->
+        <div class="desktop-view-page active" id="viewDashboard">
+          <!-- Top Hero Welcome Banner -->
+          <div class="dashboard-hero-banner">
+            <div class="hero-greeting-box">
+              <div class="greeting-sun-badge">☀️</div>
+              <div>
+                <h1 id="desktopGreetingTitle">Good Morning, Ramesh!</h1>
+                <p>Welcome to your Smart Caretaker dashboard. All vitals are steady and you are doing great.</p>
+              </div>
+            </div>
+
+            <!-- Health Vitals Quick Strip -->
+            <div class="desktop-vitals-strip">
+              <div class="vital-box clickable-vital" data-vital="bp" title="Click to view Blood Pressure history & notes">
+                <span class="vital-tag">Blood Pressure</span>
+                <strong>120/80 <small>mmHg</small></strong>
+                <span class="status-green">● Normal</span>
+              </div>
+              <div class="vital-box clickable-vital" data-vital="hr" title="Click to view Heart Rate trends">
+                <span class="vital-tag">Heart Rate</span>
+                <strong>72 <small>BPM</small></strong>
+                <span class="status-green">● Steady</span>
+              </div>
+              <div class="vital-box clickable-vital" data-vital="spo2" title="Click to view Blood Oxygen analysis">
+                <span class="vital-tag">Blood Oxygen</span>
+                <strong>98% <small>SpO2</small></strong>
+                <span class="status-green">● Optimal</span>
+              </div>
+              <div class="vital-box clickable-vital" data-vital="sleep" title="Click to view Sleep Quality & rest">
+                <span class="vital-tag">Sleep Rest</span>
+                <strong>7.5 <small>Hours</small></strong>
+                <span class="status-green">● Good</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Desktop Dashboard Grid (Cards + Live Widgets) -->
+          <div class="dashboard-main-grid">
+
+            <!-- Left Col: The 6 Action Feature Tiles (Expanded for Desktop) -->
+            <div class="grid-feature-tiles">
+              <div class="section-title-row">
+                <h3>Care Services</h3>
+                <span>Everything you need in one place</span>
+              </div>
+
+              <div class="tiles-wrapper-grid">
+                <!-- 1. My Activity -->
+                <div class="desktop-tile tile-blue" data-nav="viewMonitoring">
+                  <div class="tile-icon-circle icon-blue">🚶</div>
+                  <div class="tile-text">
+                    <h4>My Activity</h4>
+                    <p>Check posture & real-time movement</p>
+                  </div>
+                  <button class="tile-arrow-btn">View Tracking →</button>
+                </div>
+
+                <!-- 2. Medicine -->
+                <div class="desktop-tile tile-orange" data-nav="viewReminders">
+                  <div class="tile-icon-circle icon-orange">💊</div>
+                  <div class="tile-text">
+                    <h4>Medicine Schedule</h4>
+                    <p>View daily prescriptions & dosages</p>
+                  </div>
+                  <button class="tile-arrow-btn">View Reminders →</button>
+                </div>
+
+                <!-- 3. Water & Food -->
+                <div class="desktop-tile tile-cyan" data-nav="viewReminders">
+                  <div class="tile-icon-circle icon-cyan">🥛</div>
+                  <div class="tile-text">
+                    <h4>Water & Nutrition</h4>
+                    <p>Track hydration & meal timings</p>
+                  </div>
+                  <button class="tile-arrow-btn">Check Diet →</button>
+                </div>
+
+                <!-- 4. AI Assistant -->
+                <div class="desktop-tile tile-purple" data-nav="viewAssistant">
+                  <div class="tile-icon-circle icon-purple">🤖</div>
+                  <div class="tile-text">
+                    <h4>Ariea Voice Assistant</h4>
+                    <p>Ask anything, set reminders, chat</p>
+                  </div>
+                  <button class="tile-arrow-btn">Talk with Ariea →</button>
+                </div>
+
+                <!-- 5. Monitoring -->
+                <div class="desktop-tile tile-green" data-nav="viewMonitoring">
+                  <div class="tile-icon-circle icon-green">📷</div>
+                  <div class="tile-text">
+                    <h4>AI Motion & Fall Camera</h4>
+                    <p>Live pose tracking & emergency vision</p>
+                  </div>
+                  <button class="tile-arrow-btn">Open Camera →</button>
+                </div>
+
+                <!-- 6. Songs & YouTube -->
+                <div class="desktop-tile tile-red" data-nav="viewMusic">
+                  <div class="tile-icon-circle icon-red">🎵</div>
+                  <div class="tile-text">
+                    <h4>Music & YouTube Songs</h4>
+                    <p>Play vintage classics, flute & bhajans</p>
+                  </div>
+                  <button class="tile-arrow-btn">Play Songs →</button>
+                </div>
+              </div>
+
+              <!-- Emergency Alert Status Banner -->
+              <div class="desktop-emergency-card normal" id="dashEmergencyCard">
+                <div class="alert-icon-ring">!</div>
+                <div class="alert-info-text">
+                  <h4 id="dashAlertHeading">No emergency alerts detected</h4>
+                  <p id="dashAlertDesc">All camera vision and vitals systems are running normally.</p>
+                </div>
+                <button class="btn-check-feed" data-nav="viewMonitoring">Check Live Feed →</button>
+              </div>
+            </div>
+
+            <!-- Right Col: Next Medicine, Live Posture Preview, and Quick Entertainment -->
+            <div class="grid-side-widgets">
+              <!-- Upcoming Reminder Card -->
+              <div class="widget-card upcoming-reminder-widget">
+                <div class="widget-header">
+                  <h4>⏰ Upcoming Reminders</h4>
+                  <button class="widget-action-link" id="openAddReminderFromDashBtn">+ Add Reminder</button>
+                </div>
+                <div class="upcoming-item-banner" id="dashNextReminderBanner">
+                  <div class="up-icon">💊</div>
+                  <div class="up-content">
+                    <strong id="nextReminderTitle">Calcium & Vitamin D3</strong>
+                    <p id="nextReminderSubtitle">Take with one glass of water after lunch</p>
+                  </div>
+                  <div class="up-time-badge" id="nextReminderTime">01:00 PM</div>
+                </div>
+              </div>
+
+              <!-- Motion Camera Mini Status Widget -->
+              <div class="widget-card motion-mini-widget">
+                <div class="widget-header">
+                  <h4>📷 Live Posture Status</h4>
+                  <span class="live-dot-tag">● Live Vision</span>
+                </div>
+                <div class="mini-pose-display">
+                  <div class="pose-current-badge">
+                    <span id="dashPoseIcon">🧘</span>
+                    <div>
+                      <strong id="dashPoseName">Sitting Comfortably</strong>
+                      <p id="dashPoseNote">Armchair • Living Room</p>
+                    </div>
+                  </div>
+                  <button class="btn-view-camera-full" data-nav="viewMonitoring">Open Motion Vision</button>
+                </div>
+              </div>
+
+              <!-- Quick Voice Commands Widget -->
+              <div class="widget-card quick-voice-widget">
+                <div class="widget-header">
+                  <h4>🎙️ Try Saying to Ariea</h4>
+                </div>
+                <div class="voice-prompts-list">
+                  <button class="voice-sample-chip" data-speak="What is my next medicine?">"Ariea, what is my next medicine?"</button>
+                  <button class="voice-sample-chip" data-speak="Play old Hindi songs on YouTube">"Ariea, play songs on YouTube"</button>
+                  <button class="voice-sample-chip" data-speak="Tell me a shayari">"Ariea, tell me a shayari"</button>
+                  <button class="voice-sample-chip" data-speak="Remind me to drink water at 4 PM">"Ariea, remind me to drink water at 4 PM"</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             VIEW 2: REAL-TIME MOTION & FALL TRACKING (CAMERA VISION)
+             =================================================================== -->
+        <div class="desktop-view-page" id="viewMonitoring">
+          <div class="page-top-bar">
+            <div>
+              <h2>AI Motion & Fall Tracking</h2>
+              <p>Real-time computer vision posture analysis and automated fall detection safety system.</p>
+            </div>
+            <div class="bar-actions" style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
+              <div class="camera-mode-toggle" id="cameraModeToggle" style="display: inline-flex; background: #0f172a; border: 1.5px solid #334155; border-radius: 999px; padding: 2px;">
+                <button type="button" class="mode-pill-btn active" id="btnModeDesk" style="background: #0284c7; color: #ffffff; border: none; padding: 0.4rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;">
+                  🖥️ Desk/Laptop Cam
+                </button>
+                <button type="button" class="mode-pill-btn" id="btnModeRoom" style="background: transparent; color: #94a3b8; border: none; padding: 0.4rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;">
+                  🏠 Full Room Cam
+                </button>
+              </div>
+              <button class="btn-action-secondary" id="btnAutoDetectBed" title="Run OpenCV Automatic Bed Detection on camera feed to distinguish sleeping from falling" style="background: rgba(14, 165, 233, 0.15); color: #38bdf8; border: 1.5px solid #0284c7; padding: 0.5rem 0.95rem; border-radius: 10px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
+                <span>🛏️</span>
+                <span>Auto-Detect Bed (OpenCV)</span>
+              </button>
+              <button class="btn-action-secondary" id="btnCalibrateBackground" title="Calibrate room lighting and baseline background for maximum posture tracking accuracy" style="background: #1e293b; color: #38bdf8; border: 1.5px solid #0284c7; padding: 0.5rem 0.95rem; border-radius: 10px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
+                <span>🎯</span>
+                <span>Calibrate Room</span>
+              </button>
+              <button class="btn-action-primary" id="btnToggleWebcamFeed">
+                <span>📹</span>
+                <span id="webcamToggleText">Enable Device Webcam</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="monitoring-desktop-grid">
+            <!-- Left: Widescreen Camera Canvas / Video Stream -->
+            <div class="camera-widescreen-frame" id="cameraFrameContainer">
+              <!-- Live Video Feed from Webcam -->
+              <video id="webcamVideoElem" autoplay playsinline muted></video>
+              
+              <!-- Real-Time HUD and Skeleton Overlay Canvas -->
+              <canvas id="poseTrackerCanvas" width="720" height="460"></canvas>
+
+              <!-- Simulated Scene Fallback (when webcam is disabled) -->
+              <div class="simulated-view-fallback" id="simulatedViewFallback">
+                <svg viewBox="0 0 720 460" width="100%" height="100%">
+                  <!-- Room Background -->
+                  <rect x="0" y="0" width="720" height="460" fill="#f8fafc"/>
+                  <rect x="0" y="320" width="720" height="140" fill="#e2e8f0"/>
+                  <line x1="0" y1="320" x2="720" y2="320" stroke="#cbd5e1" stroke-width="3"/>
+                  <!-- Sunny Window -->
+                  <rect x="50" y="40" width="140" height="200" fill="#e0f2fe" rx="8" stroke="#94a3b8" stroke-width="4"/>
+                  <line x1="120" y1="40" x2="120" y2="240" stroke="#94a3b8" stroke-width="3"/>
+                  <line x1="50" y1="140" x2="190" y2="140" stroke="#94a3b8" stroke-width="3"/>
+                  <!-- Houseplant -->
+                  <rect x="60" y="270" width="40" height="50" fill="#78350f" rx="4"/>
+                  <circle cx="80" cy="245" r="28" fill="#16a34a"/>
+                  <circle cx="65" cy="235" r="22" fill="#15803d"/>
+                  <circle cx="95" cy="235" r="22" fill="#22c55e"/>
+
+                  <!-- Armchair -->
+                  <path d="M290 350 L290 220 Q290 195 320 195 L400 195 Q430 195 430 220 L430 350 Z" fill="#86efac"/>
+                  <rect x="270" y="235" width="25" height="90" rx="8" fill="#4ade80"/>
+                  <rect x="425" y="235" width="25" height="90" rx="8" fill="#4ade80"/>
+
+                  <!-- Elder Person In Chair -->
+                  <g id="simulatedElderGraphic">
+                    <circle cx="360" cy="155" r="26" fill="#f9d5b8"/>
+                    <!-- White hair -->
+                    <path d="M334 155 C334 125 345 120 360 120 C375 120 386 125 386 155 C380 135 370 130 360 130 C350 130 340 135 334 155 Z" fill="#e2e8f0"/>
+                    <circle cx="351" cy="152" r="7" stroke="#451a03" stroke-width="2" fill="none"/>
+                    <circle cx="369" cy="152" r="7" stroke="#451a03" stroke-width="2" fill="none"/>
+                    <!-- Shirt -->
+                    <path d="M328 185 L392 185 L386 280 L334 280 Z" fill="#2563eb"/>
+                    <rect x="335" y="280" width="22" height="70" fill="#1e293b"/>
+                    <rect x="363" y="280" width="22" height="70" fill="#1e293b"/>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Sleek Camera Center Prompt overlay when webcam is off -->
+              <div class="camera-start-overlay" id="cameraStartOverlay">
+                <div class="camera-prompt-card">
+                  <div class="cam-icon-big">📹</div>
+                  <h4>Live Webcam Monitoring</h4>
+                  <p>Track real-time posture and detect falls automatically via computer vision.</p>
+                  <button class="btn-enable-cam-center" id="btnCenterEnableWebcam">
+                    <span>📷 Turn On Device Webcam</span>
+                  </button>
+                  <small class="cam-privacy-note">🔒 100% Private: Video runs locally in browser</small>
+                </div>
+              </div>
+
+              <!-- Camera HUD Header Strip -->
+              <div class="camera-hud-bar">
+                <div class="hud-left">
+                  <span class="hud-rec-dot" id="hudRecDot">● LIVE MONITOR</span>
+                  <span class="hud-tag" id="hudResolutionTag">1080P HD</span>
+                  <span class="hud-tag" id="hudFpsCounter">30 FPS</span>
+                  <span class="hud-tag" id="hudEngineTag" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #059669; font-weight: 700;">⚡ AI Vision</span>
+                </div>
+                <div class="hud-right">
+                  <span class="hud-confidence-pill" id="hudConfidencePill">Tracking: 96.8%</span>
+                  <span class="hud-sensor-tag" id="hudSensorTag">Optical Sensors Active</span>
+                </div>
+              </div>
+
+              <!-- AI Skeleton Bounding Box Overlay -->
+              <div class="live-ai-overlay-box" id="liveAiOverlayBox">
+                <span class="posture-tag-badge" id="livePostureTag">Sitting</span>
+              </div>
+            </div>
+
+            <!-- Right: Posture Status & Motion Controls Panel -->
+            <div class="posture-control-panel">
+              <div class="posture-health-status-card" id="postureHealthCard">
+                <div class="health-icon-large" id="postureHealthIcon">✓</div>
+                <div>
+                  <h3 id="postureHealthTitle">Normal Activity</h3>
+                  <p id="postureHealthSubtitle">No unusual movement or falls detected.</p>
+                </div>
+              </div>
+
+              <!-- Posture State Indicators -->
+              <div class="posture-selection-block">
+                <h4>Detected Posture States</h4>
+                <div class="posture-buttons-grid">
+                  <div class="posture-state-item active" data-pose="sitting" id="btnPoseSitting">
+                    <span class="pose-emoji">🧘</span>
+                    <span class="pose-label">Sitting</span>
+                    <span class="pose-indicator"></span>
+                  </div>
+
+                  <div class="posture-state-item" data-pose="standing" id="btnPoseStanding">
+                    <span class="pose-emoji">🧍</span>
+                    <span class="pose-label">Standing</span>
+                    <span class="pose-indicator"></span>
+                  </div>
+
+                  <div class="posture-state-item" data-pose="walking" id="btnPoseWalking">
+                    <span class="pose-emoji">🚶</span>
+                    <span class="pose-label">Walking</span>
+                    <span class="pose-indicator"></span>
+                  </div>
+
+                  <div class="posture-state-item safe-resting" data-pose="resting" id="btnPoseResting">
+                    <span class="pose-emoji">🛌</span>
+                    <span class="pose-label">Sleeping / Resting (Bed)</span>
+                    <span class="pose-indicator"></span>
+                  </div>
+
+                  <div class="posture-state-item danger" data-pose="fall" id="btnPoseFall">
+                    <span class="pose-emoji">🚨</span>
+                    <span class="pose-label">Fall Detected</span>
+                    <span class="pose-indicator"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fall Alert Action Test Box -->
+              <div class="fall-test-box">
+                <h4>Safety Verification Test</h4>
+                <p>Test the automatic fall alarm, emergency chime, and guardian SMS notification.</p>
+                <button class="btn-simulate-fall" id="btnSimulateFallTest">
+                  🚨 Trigger Simulated Fall Alert
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             VIEW 3: REMINDERS & DAILY SCHEDULE
+             =================================================================== -->
+        <div class="desktop-view-page" id="viewReminders">
+          <div class="page-top-bar">
+            <div>
+              <h2>Reminders & Medication Schedule</h2>
+              <p>Daily routines, water hydration, prescriptions, and custom reminders.</p>
+            </div>
+            <div class="bar-actions">
+              <button class="btn-action-primary" id="btnOpenAddReminderModal">
+                <span>➕</span>
+                <span>Add Custom Reminder</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Amber Banner -->
+          <div class="reminders-desktop-hero">
+            <div class="hero-quote">
+              <span class="quote-bell">🔔</span>
+              <div>
+                <h3>Today's Scheduled Tasks</h3>
+                <p>Staying on top of your medications and hydration keeps your mind fresh and body healthy.</p>
+              </div>
+            </div>
+            <div class="hero-stats-chips">
+              <span class="chip-stat" id="statCompletedCount">1 of 6 Completed</span>
+            </div>
+          </div>
+
+          <!-- Reminders List Grid -->
+          <div class="reminders-desktop-list" id="desktopRemindersList">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             VIEW 4: AI CARE ASSISTANT (ARIEA)
+             =================================================================== -->
+        <div class="desktop-view-page" id="viewAssistant">
+          <div class="assistant-desktop-layout">
+            <!-- Chat Card -->
+            <div class="assistant-chat-panel">
+              <!-- Bot Header Welcome -->
+              <div class="bot-header-banner">
+                <div class="bot-orb-wrap" id="desktopBotOrb">
+                  <div class="bot-orb-inner">🤖</div>
+                  <div class="bot-pulsing-rings"></div>
+                </div>
+                <div style="flex: 1;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.25rem;">
+                    <h3 style="margin: 0;">Ariea AI Care Assistant</h3>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                      <span id="geminiModelBadge" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.7rem; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: #047857; font-weight: 700; font-size: 0.78rem; border: 1px solid rgba(16, 185, 129, 0.35); box-shadow: 0 1px 3px rgba(0,0,0,0.05); cursor: pointer;" title="Active Gemini Architecture. Click to switch model.">
+                        ⚡ Gemini 3.8 Flash
+                      </span>
+                    </div>
+                  </div>
+                  <p>I listen in the background—simply say "Ariea" followed by your request, or use the voice buttons below.</p>
+                </div>
+              </div>
+
+              <!-- Dedicated Voice Control & Test Toolbar -->
+              <div class="voice-controls-toolbar">
+                <button type="button" class="btn-voice-toolbar-action gemini-live-launch-btn" id="btnStartGeminiLive" title="Start full-screen Gemini Live conversation with real-time barge-in and live audio wave">
+                  <span>✨ Gemini Live Mode</span>
+                </button>
+                <button type="button" class="btn-voice-toolbar-action" id="btnTestVoiceSpeech" title="Test text-to-speech engine">
+                  <span>🔊 Test Ariea Voice Output</span>
+                </button>
+                <button type="button" class="btn-voice-toolbar-action mic-action" id="btnVoiceToolbarMic" title="Click to speak immediately">
+                  <span class="live-mic-dot"></span>
+                  <span id="voiceToolbarMicText">🎙️ Click to Speak</span>
+                </button>
+                <button type="button" class="btn-voice-toolbar-action" id="btnQuickToggleGeminiModel" title="Switch between Gemini 3.8 Flash and Gemini 3.8 Live">
+                  <span id="quickToggleGeminiModelText">⚡ Gemini 3.8 Flash</span>
+                </button>
+                <button type="button" class="btn-voice-toolbar-action" id="btnQuickToggleWakeWord" title="Click to switch wake name (Ariea, Jarvis, Mitra, Computer)">
+                  <span>🎤 Wake Name: <strong id="quickWakeWordText">Hey Ariea</strong> 🔄</span>
+                </button>
+              </div>
+
+              <!-- Quick Action Chips for Elder -->
+              <div class="quick-chips-row">
+                <button class="action-chip" data-ask="What is my next medicine?">💊 Next Medicine?</button>
+                <button class="action-chip" data-ask="How am I today?">❤️ How am I today?</button>
+                <button class="action-chip" data-ask="Remind me to drink water">🥛 Remind to drink water</button>
+                <button class="action-chip" data-ask="Tell me a health tip">💡 Health Tip</button>
+                <button class="action-chip" data-ask="Play soothing songs on YouTube">🎵 Play YouTube Songs</button>
+                <button class="action-chip" data-ask="Tell me a shayari">📜 Recite a Shayari</button>
+              </div>
+
+              <!-- Conversation Timeline -->
+              <div class="desktop-chat-scroll" id="desktopChatTimeline">
+                <div class="chat-msg assistant">
+                  <div class="msg-avatar">A</div>
+                  <div class="msg-bubble">
+                    Hello, Ramesh! I'm Ariea, your intelligent care assistant. I'm right here with you. How can I help you right now?
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Subtitles & Wave Bar -->
+              <div class="desktop-subtitles-bar" id="desktopSubtitlesBar">
+                <span id="desktopSubtitlesText">Listening in background... (Say "Ariea" to speak)</span>
+              </div>
+
+              <!-- Chat Input Bar -->
+              <form class="desktop-chat-input-bar" id="desktopChatInputForm">
+                <input type="text" id="desktopChatInput" placeholder="Ask Ariea anything (e.g. 'What is my next medicine?', 'Play Kishore Kumar on YouTube')..." autocomplete="off">
+                <button type="button" class="mic-round-btn" id="desktopMicBtn" title="Speak to Ariea">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                  </svg>
+                </button>
+                <button type="submit" class="send-round-btn" title="Send message">
+                  <span>→</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             VIEW 5: MUSIC & YOUTUBE PLAYER
+             =================================================================== -->
+        <div class="desktop-view-page" id="viewMusic">
+          <div class="page-top-bar">
+            <div>
+              <h2>Songs & YouTube Entertainment</h2>
+              <p>Listen to peaceful melodies, old vintage classics, morning bhajans, and YouTube music.</p>
+            </div>
+            <div class="bar-actions">
+              <button class="btn-action-primary" id="btnPlayCurrentHere">
+                <span>▶️</span>
+                <span>Play Exact Song Here</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="music-desktop-grid">
+            <!-- Left: YouTube Embedded Player & Search -->
+            <div class="youtube-player-card">
+              <div class="yt-search-bar">
+                <input type="text" id="ytSearchInput" placeholder="Search any song or singer on YouTube (e.g. Kishore Kumar, Flute Meditation)...">
+                <button class="btn-yt-search" id="ytSearchBtn">Search & Play ▶</button>
+              </div>
+
+              <div class="yt-video-wrapper">
+                <iframe id="ytVideoIframe" src="https://www.youtube-nocookie.com/embed/SfGPbUT2je8?enablejsapi=1&playsinline=1&controls=1&rel=0" title="Smart Caretaker Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+
+              <!-- Quick Presets for Seniors -->
+              <div class="quick-yt-presets">
+                <h4>Elder Care Music Curations</h4>
+                <div class="preset-buttons-row">
+                  <button class="preset-btn" data-query="Old classic Hindi golden hits 60s 70s">🌸 Golden Era Classics (Kishore, Rafi, Lata)</button>
+                  <button class="preset-btn" data-query="Relaxing Indian Bansuri Flute meditation raga">🪈 Soothing Bansuri Flute & Sitar</button>
+                  <button class="preset-btn" data-query="Morning peaceful Gayatri Mantra and spiritual Bhajans">🕉️ Morning Devotional Bhajans</button>
+                  <button class="preset-btn" data-query="Jagjit Singh Ghazals relaxing collection">☕ Soulful Ghazals & Poetry</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: In-App Soothing Sound Therapy Player -->
+            <div class="inapp-music-card">
+              <div class="sound-therapy-header">
+                <h3>Peaceful Sound Therapy</h3>
+                <p>Pure ambient acoustic frequencies for relaxation and lower blood pressure.</p>
+              </div>
+
+              <div class="audio-track-item active" data-track="flute">
+                <div class="track-icon">🪈</div>
+                <div class="track-info">
+                  <strong>Morning Raga - Bansuri Flute</strong>
+                  <small>Peaceful • 432 Hz Mind Calming</small>
+                </div>
+                <button class="btn-play-track" id="btnPlayFlute">Play</button>
+              </div>
+
+              <div class="audio-track-item" data-track="rain">
+                <div class="track-icon">🌧️</div>
+                <div class="track-info">
+                  <strong>Gentle Garden Rain & Birds</strong>
+                  <small>Nature Sounds • Sleep Aid</small>
+                </div>
+                <button class="btn-play-track" id="btnPlayRain">Play</button>
+              </div>
+
+              <div class="audio-track-item" data-track="sitar">
+                <div class="track-icon">🪕</div>
+                <div class="track-info">
+                  <strong>Evening Sitar Melody</strong>
+                  <small>Meditative Instrumental Raga</small>
+                </div>
+                <button class="btn-play-track" id="btnPlaySitar">Play</button>
+              </div>
+
+              <!-- Now Playing Widget -->
+              <div class="now-playing-box">
+                <div class="sound-wave-bars" id="musicWaveBars">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="now-playing-meta">
+                  <strong id="nowPlayingTitle">Sound Therapy Ready</strong>
+                  <small id="nowPlayingStatus">Click any track above or ask Ariea</small>
+                </div>
+                <button class="btn-stop-audio" id="btnStopAudioTherapy">Stop</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             VIEW 6: NEWS & SHAYARIS
+             =================================================================== -->
+        <div class="desktop-view-page" id="viewShayari">
+          <div class="page-top-bar">
+            <div>
+              <h2>Daily News & Soulful Shayaris</h2>
+              <p>Uplifting positive daily news and timeless poetry from legendary masters.</p>
+            </div>
+            <div class="bar-actions">
+              <button class="btn-action-primary" id="btnReciteShayariVoice">
+                <span>🎙️</span>
+                <span>Ask Ariea to Recite</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="news-shayari-grid">
+            <!-- Left: Curated Poetry / Shayaris -->
+            <div class="shayari-collection-panel">
+              <div class="section-title-row">
+                <h3>Timeless Shayaris & Poetry</h3>
+                <span>Words of wisdom, beauty, and peace</span>
+              </div>
+
+              <div class="shayaris-cards-list">
+                <div class="shayari-card">
+                  <span class="poet-badge">Mirza Ghalib</span>
+                  <p class="couplet-text">"Hazaron khwahishen aisi ke har khwahish pe dam nikle,<br>Bahut nikle mere armaan lekin phir bhi kam nikle."</p>
+                  <p class="meaning-text">Meaning: Thousands of desires, each worth dying for; many were fulfilled, yet so many remain.</p>
+                  <button class="btn-listen-poem" data-poem="Hazaron khwahishen aisi ke har khwahish pe dam nikle. Bahut nikle mere armaan lekin phir bhi kam nikle.">🔊 Listen Spoken</button>
+                </div>
+
+                <div class="shayari-card">
+                  <span class="poet-badge">Gulzar</span>
+                  <p class="couplet-text">"Waqt rehta nahi kahin tik kar,<br>Aadat iski bhi aadmi si hai."</p>
+                  <p class="meaning-text">Meaning: Time never stays still in one place; its restless nature is just like a human being.</p>
+                  <button class="btn-listen-poem" data-poem="Waqt rehta nahi kahin tik kar. Aadat iski bhi aadmi si hai.">🔊 Listen Spoken</button>
+                </div>
+
+                <div class="shayari-card">
+                  <span class="poet-badge">Allama Iqbal</span>
+                  <p class="couplet-text">"Khudi ko kar buland itna ke har taqdeer se pehle,<br>Khuda bande se khud poochhe bata teri raza kya hai."</p>
+                  <p class="meaning-text">Meaning: Elevate yourself with such dignity that before every destiny, the Creator asks what your wish is.</p>
+                  <button class="btn-listen-poem" data-poem="Khudi ko kar buland itna ke har taqdeer se pehle, Khuda bande se khud poochhe bata teri raza kya hai.">🔊 Listen Spoken</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Positive Daily News Highlights -->
+            <div class="news-collection-panel">
+              <div class="section-title-row">
+                <h3>Today's Health & Wellness Highlights</h3>
+                <span>Curated positive updates for seniors</span>
+              </div>
+
+              <div class="news-cards-list">
+                <div class="news-item-card">
+                  <span class="news-cat-tag">HEALTH</span>
+                  <h4>Gentle Morning Walks Proven to Boost Joint Flexibility</h4>
+                  <p>A new clinical study confirms that 15 minutes of relaxed walking daily strengthens knee cartilage and regulates blood pressure effectively for senior adults.</p>
+                </div>
+
+                <div class="news-item-card">
+                  <span class="news-cat-tag">COMMUNITY</span>
+                  <h4>City Botanical Gardens Launch Free Senior Morning Clubs</h4>
+                  <p>Senior citizens are invited to daily guided morning yoga and herbal tea sessions in shaded outdoor pavilions every Tuesday and Thursday.</p>
+                </div>
+
+                <div class="news-item-card">
+                  <span class="news-cat-tag">SCIENCE</span>
+                  <h4>Hydration Sensors Keep Kidney Vitality at Peak</h4>
+                  <p>Smart health research groups demonstrate that structured hydration reminders reduce seasonal fatigue in elderly individuals by over 40%.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             VIEW 7: PROFILE & GUARDIANS
+             =================================================================== -->
+        <div class="desktop-view-page" id="viewProfile">
+          <div class="page-top-bar">
+            <div>
+              <h2>Health Profile & Guardian Care Network</h2>
+              <p>Personal medical profile, vital health telemetry, and family emergency contacts.</p>
+            </div>
+          </div>
+
+          <div class="profile-desktop-grid">
+            <!-- Left: Profile Details & Vitals -->
+            <div class="profile-main-card">
+              <div class="profile-header-banner">
+                <div class="elder-big-avatar">R</div>
+                <div class="elder-title-wrap">
+                  <h2>Ramesh Gowda</h2>
+                  <p>Age: 72 Years &nbsp;|&nbsp; Blood Group: O+ &nbsp;|&nbsp; Status: <span class="badge-healthy">Healthy</span></p>
+                </div>
+              </div>
+
+              <div class="vitals-matrix-grid">
+                <div class="matrix-box">
+                  <span>Systolic / Diastolic</span>
+                  <strong>120 / 80 mmHg</strong>
+                  <small>Recorded Today, 8:15 AM</small>
+                </div>
+                <div class="matrix-box">
+                  <span>Heart Rate</span>
+                  <strong>72 BPM</strong>
+                  <small>Resting Rate • Steady</small>
+                </div>
+                <div class="matrix-box">
+                  <span>Oxygen Saturation</span>
+                  <strong>98%</strong>
+                  <small>Normal Room Air</small>
+                </div>
+                <div class="matrix-box">
+                  <span>Body Temperature</span>
+                  <strong>98.4 °F</strong>
+                  <small>Healthy & Normal</small>
+                </div>
+              </div>
+
+              <div class="medical-notes-block">
+                <h4>Doctor's Notes & Regimen</h4>
+                <p>• Blood pressure is well-managed on morning Amlodipine 5mg.<br>• Calcium supplement after lunch recommended daily.<br>• Maintain 6 to 8 glasses of water intake.</p>
+              </div>
+            </div>
+
+            <!-- Right: Guardians & Emergency Contacts -->
+            <div class="guardians-panel-card">
+              <div class="guardian-header">
+                <div class="guardian-header-top">
+                  <div>
+                    <h3>Family & Medical Network</h3>
+                    <p>Contacts alerted automatically in case of fall detection or emergency SOS.</p>
+                  </div>
+                  <button type="button" class="btn-add-contact" id="btnAddEmergencyContact">➕ Add Caretaker</button>
+                </div>
+              </div>
+
+              <div id="guardiansListContainer" class="guardians-list-container">
+                <!-- Dynamically rendered contacts -->
+              </div>
+
+              <div class="emergency-sos-large-block">
+                <button class="btn-sos-full" id="btnProfileEmergencySos">
+                  🚨 Send Immediate Emergency SOS
+                </button>
+              </div>
+
+              <!-- Real-Time Text Message Alert Center -->
+              <div class="sms-alert-center-card">
+                <div class="sms-alert-header">
+                  <div>
+                    <h4>📱 Automated Emergency Alert & SMS Dispatch</h4>
+                    <span class="sms-gateway-badge" id="smsGatewayStatusBadge">🟢 System Active • Sender: VK-CARETAKER</span>
+                  </div>
+                  <button type="button" class="btn-refresh-logs" id="btnRefreshAlertLogs" title="Refresh Logs">🔄</button>
+                </div>
+
+                <!-- Standalone Internal Caregiver Live Alert Hub -->
+                <div class="caregiver-standalone-hub-card" style="margin-top: 0.9rem; padding: 0.95rem; background: #0f172a; border: 1.5px solid #0284c7; border-radius: 12px; color: #f8fafc;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+                    <div>
+                      <strong style="color: #38bdf8; font-size: 0.9rem; display: flex; align-items: center; gap: 0.4rem;">
+                        <span>🚨 Standalone Caregiver Live Alert Hub (100% Internal Network)</span>
+                      </strong>
+                      <p style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.25rem; line-height: 1.4;">
+                        Connect any phone, tablet, or doctor computer on the local network. When a fall occurs, connected handsets instantly ring with loud sirens, vibrate, and speak emergency audio! <strong>Zero third-party services or logins needed.</strong>
+                      </p>
+                      <div style="margin-top: 0.4rem; font-size: 0.76rem; color: #cbd5e1; font-family: monospace;">
+                        Local Access URL: <span id="displayCaregiverLocalUrl" style="color: #4ade80; font-weight: 700;">http://localhost:8080/caregiver.html</span>
+                      </div>
+                    </div>
+                    <a href="/caregiver.html" target="_blank" rel="noopener" class="btn-open-caregiver-portal" style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; padding: 0.55rem 1.1rem; border-radius: 10px; font-size: 0.82rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; box-shadow: 0 4px 12px rgba(2,132,199,0.35);">
+                      🔔 Open Caregiver Monitor ↗
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Interactive Phone SMS Live Receiver Widget -->
+                <div class="incoming-sms-preview-card" id="incomingSmsPreviewCard" style="margin-top: 0.9rem; background: #1e293b; color: #ffffff; border-radius: 14px; padding: 0.9rem 1rem; border: 1px solid #334155; box-shadow: 0 4px 14px rgba(0,0,0,0.15);">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                    <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.76rem; color: #94a3b8;">
+                      <span>💬 Messages</span>
+                      <span>•</span>
+                      <span>From: <strong style="color: #38bdf8;" id="smsSenderDisplay">VK-CARETAKER</strong></span>
+                    </div>
+                    <span style="font-size: 0.72rem; color: #4ade80; font-weight: 700; background: rgba(74,222,128,0.15); padding: 0.15rem 0.5rem; border-radius: 9999px;">
+                      ● Live Receiver
+                    </span>
+                  </div>
+                  <div style="font-size: 0.82rem; line-height: 1.45; color: #f1f5f9; background: #0f172a; padding: 0.65rem 0.8rem; border-radius: 8px; border-left: 3px solid #38bdf8;" id="smsPreviewBody">
+                    EMERGENCY ALERT: System armed. Emergency fall detection & SOS will dispatch text alerts here from automated sender <strong>VK-CARETAKER</strong>.
+                  </div>
+                </div>
+
+                <!-- Test Alert Bar -->
+                <div class="sms-test-bar" style="margin-top: 0.9rem;">
+                  <input type="tel" id="smsTestPhoneInput" placeholder="Enter recipient phone (e.g. 9876543210)" value="+91 98765 43210">
+                  <button type="button" class="btn-send-test-sms" id="btnSendTestSms">🚀 Test Automated SMS</button>
+                </div>
+                <div id="smsTestResultMsg" class="sms-test-result" style="display: none;"></div>
+
+                <div class="sms-logs-heading">Recent Automated Dispatches & Delivery Receipts:</div>
+                <div class="sms-logs-container" id="smsAlertLogsContainer">
+                  <!-- Dynamically populated alert logs -->
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODALS: ADD CUSTOM REMINDER & SETTINGS
+       ========================================================================= -->
+  <!-- Add Reminder Modal -->
+  <div class="modal-backdrop" id="addReminderModal">
+    <div class="modal-dialog">
+      <div class="modal-dialog-header">
+        <h3>➕ Add Custom Reminder</h3>
+        <button class="dialog-close-btn" id="closeAddReminderBtn">&times;</button>
+      </div>
+      <div class="modal-dialog-body">
+        <form id="customReminderForm">
+          <div class="dialog-field">
+            <label for="remTitleInput">Reminder Title / Activity</label>
+            <input type="text" id="remTitleInput" placeholder="e.g. Eye drops, Evening Walk, Call Daughter" required>
+          </div>
+
+          <div class="dialog-field">
+            <label for="remTimeInput">Scheduled Time</label>
+            <input type="time" id="remTimeInput" value="17:00" required>
+          </div>
+
+          <div class="dialog-field">
+            <label for="remCategorySelect">Category</label>
+            <select id="remCategorySelect">
+              <option value="medicine">💊 Medicine & Prescriptions</option>
+              <option value="water">🥛 Drink Water / Hydration</option>
+              <option value="food">🥗 Meal / Food</option>
+              <option value="walk">🚶 Walk & Exercise</option>
+              <option value="doctor">🩺 Doctor Appointment</option>
+              <option value="sleep">🌙 Rest & Sleep</option>
+              <option value="custom">🔔 Custom Task</option>
+            </select>
+          </div>
+
+          <div class="dialog-field">
+            <label for="remNotesInput">Notes / Instructions (Optional)</label>
+            <input type="text" id="remNotesInput" placeholder="e.g. Take with warm water after evening snack">
+          </div>
+
+          <button type="submit" class="btn-submit-reminder">Save Reminder</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Emergency Contact Modal -->
+  <div class="modal-backdrop" id="emergencyContactModal">
+    <div class="modal-dialog">
+      <div class="modal-dialog-header">
+        <h3 id="emergencyContactModalTitle">➕ Add Caretaker / Emergency Contact</h3>
+        <button type="button" class="dialog-close-btn" id="closeEmergencyContactBtn">&times;</button>
+      </div>
+      <div class="modal-dialog-body">
+        <form id="emergencyContactForm">
+          <input type="hidden" id="editContactId" value="">
+          
+          <div class="dialog-field">
+            <label for="contactNameInput">Caretaker / Member Name</label>
+            <input type="text" id="contactNameInput" placeholder="e.g. Priya Gowda, Dr. Sharma, Suresh Gowda" required>
+          </div>
+
+          <div class="dialog-field">
+            <label for="contactRoleInput">Relationship / Role</label>
+            <input type="text" id="contactRoleInput" placeholder="e.g. Daughter / Primary Guardian, Son, Senior Physician, Caretaker" required>
+          </div>
+
+          <div class="dialog-field">
+            <label for="contactPhoneInput">Phone Number</label>
+            <input type="tel" id="contactPhoneInput" placeholder="e.g. +91 98765 43210" required>
+          </div>
+
+          <div class="dialog-field">
+            <label for="contactPrioritySelect">Notification Priority</label>
+            <select id="contactPrioritySelect">
+              <option value="primary">🚨 Primary Emergency Guardian (Call + SMS)</option>
+              <option value="medical">🩺 Medical Physician (Alert + Medical Records)</option>
+              <option value="secondary">👤 Secondary Family Contact (SMS Notification)</option>
+            </select>
+          </div>
+
+          <div class="dialog-actions-row">
+            <button type="button" class="btn-dialog-secondary" id="cancelEmergencyContactBtn">Cancel</button>
+            <button type="submit" class="btn-submit-reminder">💾 Save Contact</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="desktopSettingsModal">
+    <div class="modal-dialog">
+      <div class="modal-dialog-header">
+        <h3>⚙️ Smart Caretaker Settings</h3>
+        <button class="dialog-close-btn" id="closeSettingsModalBtn">&times;</button>
+      </div>
+      <div class="modal-dialog-body">
+        <div class="dialog-field">
+          <label for="desktopOpenAiKeyInput">OpenAI API Key (For Table 7.1 GPT-4o Conversational AI)</label>
+          <input type="password" id="desktopOpenAiKeyInput" placeholder="sk-proj-...">
+          <small>Required when using OpenAI GPT-4o. Stored locally in your browser.</small>
+        </div>
+
+        <div class="dialog-field">
+          <label for="desktopApiKeyInput">Google Gemini API Key (Optional)</label>
+          <input type="password" id="desktopApiKeyInput" placeholder="AIzaSy...">
+          <small>Leave empty to use built-in offline elder care skills or OpenAI.</small>
+        </div>
+
+        <div class="dialog-field">
+          <label for="desktopGeminiModelSelect">Conversational AI Model Architecture (Table 7.1)</label>
+          <select id="desktopGeminiModelSelect">
+            <option value="gpt-4o" selected>🤖 OpenAI GPT-4o (Table 7.1 Flagship Conversational AI)</option>
+            <option value="gpt-4o-mini">⚡ OpenAI GPT-4o-mini (Fast Conversational AI)</option>
+            <option value="gemini-3.8-flash">⚡ Gemini 3.8 Flash (Multimodal Reasoning)</option>
+            <option value="gemini-3.8-live">🎙️ Gemini 3.8 Live (Voice Streaming)</option>
+            <option value="gemini-2.5-flash">🛡️ Gemini 2.5 Flash (Universal Stable GA)</option>
+          </select>
+          <small>Select OpenAI GPT-4o (Table 7.1 specification) or Gemini multi-modal models.</small>
+        </div>
+
+        <div class="dialog-field">
+          <label for="desktopWakeWordInput">Assistant Wake Name</label>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <input type="text" id="desktopWakeWordInput" value="ariea" placeholder="e.g. ariea, jarvis, mitra" style="flex: 1;">
+            <select id="quickWakeWordPreset" style="padding: 0.65rem 0.75rem; border-radius: 10px; border: 1.5px solid #cbd5e1; font-weight: 700; font-family: inherit;">
+              <option value="ariea">Ariea ("Hey Ariea")</option>
+              <option value="alexa">Alexa ("Hey Alexa")</option>
+              <option value="jarvis">Jarvis ("Hey Jarvis")</option>
+              <option value="mitra">Mitra ("Hey Mitra")</option>
+              <option value="computer">Computer ("Computer")</option>
+            </select>
+          </div>
+          <small>Change the wake name anytime. Say "Hey [Name]" anywhere in the room to wake up.</small>
+        </div>
+
+        <div class="dialog-field">
+          <label for="desktopVoiceSelect">Assistant Speech Voice</label>
+          <select id="desktopVoiceSelect"></select>
+        </div>
+
+        <div class="dialog-field-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="desktopChimeToggle" checked>
+            <span>Play chime on voice activation</span>
+          </label>
+        </div>
+
+        <!-- Real-Time SMS Gateway Settings -->
+        <div style="margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
+          <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.3rem; color: #1e293b; display: flex; align-items: center; gap: 0.4rem;">
+            <span>📱 Automated Carrier SMS Gateway (OTP-Style Alerts)</span>
+          </h4>
+          <p style="font-size: 0.78rem; color: #64748b; margin-bottom: 0.8rem;">
+            Configure an SMS gateway so alerts arrive directly in mobile SMS inboxes from an automated sender (like OTPs), without using personal WhatsApp.
+          </p>
+        </div>
+
+        <!-- Provider Selection Tabs / Pills -->
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.8rem;">
+          <button type="button" class="btn-sms-tab active" id="tabGatewayFast2sms" style="flex: 1; padding: 0.4rem; font-size: 0.78rem; font-weight: 700; border-radius: 8px; border: 1.5px solid #10b981; background: #ecfdf5; color: #065f46; cursor: pointer;">
+            🇮🇳 Fast2SMS (Indian OTP Sender)
+          </button>
+          <button type="button" class="btn-sms-tab" id="tabGatewayTwilio" style="flex: 1; padding: 0.4rem; font-size: 0.78rem; font-weight: 700; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #475569; cursor: pointer;">
+            🌐 Twilio (System Number)
+          </button>
+        </div>
+
+        <!-- Fast2SMS Panel -->
+        <div id="panelGatewayFast2sms" class="gateway-panel">
+          <div class="dialog-field">
+            <label for="settingFast2smsKey">Fast2SMS Authorization API Key</label>
+            <input type="password" id="settingFast2smsKey" placeholder="Paste your Fast2SMS API key">
+            <small>
+              Arrives directly in Indian mobile SMS inboxes from automated sender <strong>FSTSMS</strong> (just like bank OTPs).<br>
+              <a href="https://www.fast2sms.com/dashboard/developer-api" target="_blank" rel="noopener" style="color: #059669; font-weight: 700; text-decoration: underline;">👉 Click here to get a free Fast2SMS key (Takes 30s, free credits)</a>
+            </small>
+          </div>
+        </div>
+
+        <!-- Twilio Panel -->
+        <div id="panelGatewayTwilio" class="gateway-panel" style="display: none;">
+          <div class="dialog-field">
+            <label for="settingTwilioSid">Twilio Account SID</label>
+            <input type="text" id="settingTwilioSid" placeholder="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+          </div>
+
+          <div class="dialog-field">
+            <label for="settingTwilioToken">Twilio Auth Token</label>
+            <input type="password" id="settingTwilioToken" placeholder="Your Twilio Auth Token">
+          </div>
+
+          <div class="dialog-field">
+            <label for="settingTwilioFrom">Twilio Dedicated Sender Number</label>
+            <input type="text" id="settingTwilioFrom" placeholder="+12055550199">
+            <small>Arrives as an SMS from this dedicated system number.</small>
+          </div>
+        </div>
+
+        <div class="dialog-field-row" style="margin-top: 0.5rem;">
+          <label class="checkbox-label">
+            <input type="checkbox" id="settingAutoDispatchFall" checked>
+            <span>Auto-dispatch carrier SMS immediately upon Fall Detection</span>
+          </label>
+        </div>
+
+        <button type="button" class="btn-submit-reminder" id="saveDesktopSettingsBtn">Save Settings</button>
+
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Weather & Health Advisory Modal -->
+  <div class="modal-backdrop" id="weatherModal">
+    <div class="modal-dialog">
+      <div class="modal-dialog-header">
+        <h3>⛅ Weather & Senior Health Advisory</h3>
+        <button class="dialog-close-btn" id="closeWeatherModalBtn">&times;</button>
+      </div>
+      <div class="modal-dialog-body">
+        <div class="weather-modal-hero">
+          <div class="weather-temp-big">
+            <span class="weather-big-icon">⛅</span>
+            <div>
+              <strong>25°C</strong>
+              <small>Partly Cloudy • Pleasant</small>
+            </div>
+          </div>
+          <div class="weather-metrics-strip">
+            <div class="metric-item">
+              <span>Humidity</span>
+              <strong>58%</strong>
+            </div>
+            <div class="metric-item">
+              <span>Air Quality (AQI)</span>
+              <strong style="color: #16a34a;">42 (Good)</strong>
+            </div>
+            <div class="metric-item">
+              <span>UV Index</span>
+              <strong>3 (Moderate)</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="elder-health-tip-card">
+          <h4>🩺 Doctor's Senior Care Recommendation</h4>
+          <p>The outdoor temperature and air quality are ideal for senior health today. A 15-to-20 minute gentle garden stroll will improve knee mobility and serotonin. Remember to drink 1 glass of fresh water before stepping out.</p>
+        </div>
+
+        <div class="forecast-mini-row">
+          <div class="forecast-chip">
+            <span>Morning</span>
+            <strong>24°C ⛅</strong>
+          </div>
+          <div class="forecast-chip">
+            <span>Afternoon</span>
+            <strong>28°C ☀️</strong>
+          </div>
+          <div class="forecast-chip">
+            <span>Evening</span>
+            <strong>23°C 🌤️</strong>
+          </div>
+          <div class="forecast-chip">
+            <span>Night</span>
+            <strong>20°C 🌙</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn-submit-reminder" id="closeWeatherModalActionBtn">Got It, Thank You</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Call Guardian Modal -->
+  <div class="modal-backdrop" id="callGuardianModal">
+    <div class="modal-dialog dialer-dialog">
+      <div class="modal-dialog-header">
+        <h3 id="callModalHeaderTitle">📞 Care Network Call</h3>
+        <button class="dialog-close-btn" id="closeCallModalBtn">&times;</button>
+      </div>
+      <div class="modal-dialog-body text-center">
+        <div class="calling-avatar-ring">
+          <div class="avatar-letter" id="callAvatarLetter">P</div>
+          <div class="calling-pulse-wave"></div>
+        </div>
+        <h3 class="calling-name" id="callContactName">Priya Gowda</h3>
+        <p class="calling-role" id="callContactRole">Daughter • Primary Family Guardian</p>
+        <div class="calling-status-badge" id="callStatusBadge">
+          <span class="call-dot"></span>
+          <span id="callStatusText">Ringing...</span>
+        </div>
+        <div class="call-timer-tag" id="callDurationTimer" style="display: none;">00:00</div>
+
+        <div class="call-keypad-actions">
+          <button class="call-action-circle" id="btnToggleCallSpeaker" title="Speaker">🔊</button>
+          <button class="call-action-circle" id="btnToggleCallMute" title="Mute">🎤</button>
+          <button class="call-action-circle end-call" id="btnEndGuardianCall" title="End Call">📞</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Fall Safety Verification Modal: "Are You Okay?" (3 attempts x 6 sec) -->
+  <div class="modal-backdrop" id="fallVerificationModal" style="z-index: 200;">
+    <div class="modal-dialog" style="max-width: 500px; border: 3px solid #f59e0b; box-shadow: 0 25px 60px rgba(245, 158, 11, 0.4); border-radius: 24px; padding: 0; overflow: hidden; background: #ffffff;">
+      <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-bottom: 2px solid #f59e0b; padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <span style="font-size: 1.6rem;">⚠️</span>
+          <div>
+            <h3 style="color: #92400e; margin: 0; font-size: 1.25rem; font-weight: 800;">Potential Fall Detected</h3>
+            <span style="color: #b45309; font-size: 0.85rem; font-weight: 600;">Safety Verification in progress</span>
+          </div>
+        </div>
+        <button type="button" class="dialog-close-btn" id="closeVerifyFallModalBtn" style="background: none; border: none; font-size: 1.5rem; color: #92400e; cursor: pointer;">&times;</button>
+      </div>
+
+      <div style="padding: 1.75rem 1.5rem; text-align: center;">
+        <!-- 3-Attempt Step Indicators -->
+        <div style="display: flex; justify-content: center; gap: 0.6rem; margin-bottom: 1.25rem;">
+          <span class="verify-step-pill active" id="verifyPill1" style="background: #f59e0b; color: white; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700;">Attempt 1 of 3</span>
+          <span class="verify-step-pill" id="verifyPill2" style="background: #f1f5f9; color: #64748b; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700;">Attempt 2 of 3</span>
+          <span class="verify-step-pill" id="verifyPill3" style="background: #f1f5f9; color: #64748b; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700;">Attempt 3 of 3</span>
+        </div>
+
+        <h2 style="color: #1e293b; font-size: 1.75rem; font-weight: 800; margin-bottom: 0.4rem;" id="verifyQuestionHeading">
+          "Ramesh, are you okay?"
+        </h2>
+        <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 1.4rem;" id="verifyQuestionSubtext">
+          Please say <strong>"I am okay"</strong> or tap the green button below.
+        </p>
+
+        <!-- Circular 6-second countdown timer -->
+        <div style="position: relative; width: 110px; height: 110px; margin: 0 auto 1.4rem;">
+          <svg viewBox="0 0 100 100" style="transform: rotate(-90deg); width: 100%; height: 100%;">
+            <circle cx="50" cy="50" r="42" stroke="#fef3c7" stroke-width="8" fill="none"/>
+            <circle id="verifyCountdownCircle" cx="50" cy="50" r="42" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="264" stroke-dashoffset="0" style="transition: stroke-dashoffset 1s linear;"/>
+          </svg>
+          <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <span id="verifyCountdownSeconds" style="font-size: 2.2rem; font-weight: 900; color: #b45309; line-height: 1;">6</span>
+            <small style="font-size: 0.65rem; color: #92400e; font-weight: 800; text-transform: uppercase; margin-top: 2px;">Seconds</small>
+          </div>
+        </div>
+
+        <!-- Listening status chip -->
+        <div style="background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 0.6rem;">
+          <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #22c55e;"></span>
+          <span id="verifySpeechListenTag" style="font-size: 0.88rem; color: #334155; font-weight: 600;">🎙️ Listening: Say "I am okay", "I'm fine", "Yes"...</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <button type="button" class="btn-i-am-okay" id="btnIAmOkay" style="background: #16a34a; color: #ffffff; border: none; padding: 0.95rem 1.5rem; border-radius: 14px; font-size: 1.15rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 15px rgba(22, 163, 74, 0.35); transition: all 0.2s ease;">
+            ✅ I Am Okay (Cancel Alert)
+          </button>
+          
+          <button type="button" class="btn-trigger-help-now" id="btnTriggerHelpNow" style="background: #fee2e2; color: #dc2626; border: 1.5px solid #fca5a5; padding: 0.7rem 1rem; border-radius: 12px; font-size: 0.9rem; font-weight: 700; cursor: pointer;">
+            🚨 I Need Help (Alert Caregivers Now)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emergency SOS Alert & Countdown Modal -->
+  <div class="modal-backdrop" id="emergencySosModal">
+    <div class="modal-dialog emergency-dialog">
+      <div class="modal-dialog-header emergency-header">
+        <h3>🚨 EMERGENCY SOS ACTIVATED</h3>
+        <button class="dialog-close-btn" id="closeEmergencyModalBtn">&times;</button>
+      </div>
+      <div class="modal-dialog-body text-center">
+        <div class="sos-alarm-pulse-icon">🚨</div>
+        <h2 class="sos-alert-heading">Emergency Signal Dispatched!</h2>
+        <p class="sos-alert-subtext">Immediate notification and GPS location shared with:</p>
+        
+        <div class="emergency-dispatched-list" id="emergencyDispatchedList">
+          <div class="dispatched-item">
+            <span>👤 Priya Gowda (Daughter)</span>
+            <strong style="color: #16a34a;">SMS & Call Sent ✓</strong>
+          </div>
+          <div class="dispatched-item">
+            <span>🩺 Dr. Ashok Sharma (Senior Physician)</span>
+            <strong style="color: #16a34a;">Alert Dispatched ✓</strong>
+          </div>
+          <div class="dispatched-item">
+            <span>🚑 Apollo Emergency 24/7 Dispatch</span>
+            <strong style="color: #ea580c;">On Standby ✓</strong>
+          </div>
+        </div>
+
+        <div class="caregiver-live-ack-card" id="caregiverLiveAckCard" style="display: none; background: #ecfdf5; border: 2px solid #10b981; border-radius: 12px; padding: 0.85rem 1rem; margin-top: 1rem; text-align: left; color: #065f46;">
+          <div style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #047857;">
+            ✅ Caregiver Response Confirmed
+          </div>
+          <div style="font-size: 0.95rem; font-weight: 700; margin-top: 0.2rem;" id="caregiverLiveAckText">
+            Priya Gowda has acknowledged your alert and is responding!
+          </div>
+          <small style="color: #059669; font-size: 0.78rem;" id="caregiverLiveAckTime">Just now</small>
+        </div>
+
+        <div class="sos-dialog-actions">
+          <button class="btn-cancel-alarm" id="btnCancelSosAlarm">
+            <span>✓ I Am Safe — Cancel Alert</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vitals Health Detail Modal -->
+  <div class="modal-backdrop" id="vitalDetailsModal">
+    <div class="modal-dialog">
+      <div class="modal-dialog-header">
+        <h3 id="vitalModalTitle">❤️ Health Metric Details</h3>
+        <button class="dialog-close-btn" id="closeVitalModalBtn">&times;</button>
+      </div>
+      <div class="modal-dialog-body">
+        <div class="vital-modal-card">
+          <div class="vital-modal-icon" id="vitalModalIcon">🩺</div>
+          <div>
+            <h2 id="vitalModalValue">120/80 mmHg</h2>
+            <span class="status-green" id="vitalModalStatus">● Optimal & Stable</span>
+          </div>
+        </div>
+
+        <div class="vital-modal-info" id="vitalModalDescription">
+          <h4>Clinical Guidelines for Seniors</h4>
+          <p id="vitalModalNotes">Your systolic and diastolic pressures are well within the ideal target for your age group.</p>
+        </div>
+
+        <button type="button" class="btn-submit-reminder" id="closeVitalModalActionBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ALEXA-STYLE PERSISTENT MUSIC DOCK & SOUNDBAR (Plays Right Here)
+       ========================================================================= -->
+  <div class="alexa-music-dock" id="alexaMusicDock">
+    <div class="dock-left-meta">
+      <div class="dock-thumb-wrap">
+        <img id="dockTrackThumb" src="https://img.youtube.com/vi/ebw1zHtleFY/mqdefault.jpg" alt="Track Thumbnail">
+        <div class="dock-wave-bars active" id="dockWaveBars">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="dock-track-details">
+        <div class="dock-badge">
+          <span class="pulsing-music-dot"></span>
+          <span id="dockBadgeText">Alexa Player • Auto-Playing</span>
+        </div>
+        <h4 id="dockTrackTitle">Kishore Kumar Hits - All Time Classics</h4>
+        <p id="dockTrackArtist">Ariea Senior Care Soundbar</p>
+      </div>
+    </div>
+
+    <!-- Center Transport Controls -->
+    <div class="dock-center-controls">
+      <button type="button" class="dock-ctrl-btn" id="dockBtnPrev" title="Replay Track">⏮️</button>
+      <button type="button" class="dock-play-btn" id="dockBtnPlayPause" title="Play / Pause">⏸️</button>
+      <button type="button" class="dock-ctrl-btn" id="dockBtnStop" title="Stop Music">⏹️</button>
+    </div>
+
+    <!-- Right Controls: Volume & Mini Video Toggle -->
+    <div class="dock-right-controls">
+      <div class="dock-volume-group">
+        <button type="button" class="dock-mute-btn" id="dockBtnMute" title="Mute/Unmute">🔊</button>
+        <input type="range" class="dock-volume-slider" id="dockVolumeSlider" min="0" max="100" value="85" title="Volume">
+      </div>
+      <button type="button" class="dock-action-pill" id="dockBtnToggleVideo" title="Show / Hide Mini Video">
+        <span>📺</span>
+        <span id="dockToggleVideoText">Watch Video</span>
+      </button>
+      <button type="button" class="dock-close-btn" id="dockBtnClose" title="Hide Dock">✕</button>
+    </div>
+
+    <!-- Floating Mini Video Player (Plays Here Only) -->
+    <div class="dock-video-popup" id="dockVideoPopup">
+      <div class="dock-video-header">
+        <span id="dockVideoPopupTitle">📺 Mini Video Player</span>
+        <button type="button" id="dockCloseVideoPopup" title="Minimize to Soundbar">✕</button>
+      </div>
+      <div class="dock-video-frame-wrap">
+        <iframe id="dockYtIframe" src="about:blank" title="Ariea Music Stream" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GEMINI LIVE IMMERSIVE VOICE ASSISTANT OVERLAY                        -->
+  <!-- ===================================================================== -->
+  <div id="geminiLiveOverlay" class="gemini-live-overlay" aria-hidden="true">
+    <div class="gemini-live-backdrop"></div>
+
+    <div class="gemini-live-shell">
+      <!-- Top Status Header -->
+      <div class="gemini-live-topbar">
+        <div class="gemini-live-brand">
+          <span class="gemini-live-sparkle">✨</span>
+          <div class="gemini-live-titles">
+            <strong>Gemini Live • Ariea Care</strong>
+            <small id="geminiLiveEngineTag">Real-Time Voice • Interrupt Anytime</small>
+          </div>
+        </div>
+        <div class="gemini-live-top-actions">
+          <span class="gemini-live-state-pill" id="geminiLiveStatePill">Listening...</span>
+          <button type="button" class="gemini-live-close-btn" id="btnCloseGeminiLive" title="Exit Gemini Live">✕</button>
+        </div>
+      </div>
+
+      <!-- Center Animated Audio Visualizer & Gemini Aura Orb -->
+      <div class="gemini-live-stage">
+        <canvas id="geminiLiveCanvas" width="360" height="360"></canvas>
+        <div class="gemini-live-orb" id="geminiLiveOrb">
+          <div class="gemini-orb-core">
+            <span class="gemini-orb-icon" id="geminiLiveOrbIcon">✨</span>
+          </div>
+          <div class="gemini-orb-ring ring-1"></div>
+          <div class="gemini-orb-ring ring-2"></div>
+        </div>
+      </div>
+
+      <!-- Real-Time Live Captions -->
+      <div class="gemini-live-captions-box">
+        <div class="gemini-live-user-caption" id="geminiLiveUserCaption">Speak naturally — no wake word needed...</div>
+        <div class="gemini-live-ai-caption" id="geminiLiveAiCaption">Hi Ramesh! I'm listening live. Ask me anything or interrupt me anytime.</div>
+      </div>
+
+      <!-- Bottom Call-Style Control Dock -->
+      <div class="gemini-live-dock">
+        <button type="button" class="gemini-dock-btn" id="btnGeminiLivePause" title="Hold / Pause listening">
+          <span class="dock-btn-icon" id="geminiLivePauseIcon">⏸️</span>
+          <span class="dock-btn-label" id="geminiLivePauseLabel">Hold</span>
+        </button>
+
+        <button type="button" class="gemini-dock-btn mic-active" id="btnGeminiLiveMic" title="Mute / Unmute microphone">
+          <span class="dock-btn-icon" id="geminiLiveMicIcon">🎙️</span>
+          <span class="dock-btn-label" id="geminiLiveMicLabel">Mic On</span>
+        </button>
+
+        <button type="button" class="gemini-dock-btn end-call" id="btnGeminiLiveEnd" title="End Live Conversation">
+          <span class="dock-btn-icon">✕</span>
+          <span class="dock-btn-label">End</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded YouTube Audio Container & Dedicated Ariea Speech Audio -->
+  <audio id="ambientFluteAudio" loop preload="none"></audio>
+  <audio id="arieaSpeechAudio" preload="auto"></audio>
+
+  <script>
+    window.doSmartLogin = window.doSmartLogin || function(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      try { localStorage.setItem('smartcaretaker_logged_in', 'true'); } catch (err) {}
+      var vl = document.getElementById('viewLogin');
+      var ac = document.getElementById('desktopAppContainer');
+      if (vl) { vl.classList.remove('active'); vl.style.display = 'none'; }
+      if (ac) { ac.style.display = 'flex'; }
+      if (window.showDesktopPage) {
+        window.showDesktopPage('viewDashboard');
+      } else {
+        var vd = document.getElementById('viewDashboard');
+        if (vd) vd.classList.add('active');
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+  <script src="app.js?v=4.1.0"></script>
+</body>
+</html>

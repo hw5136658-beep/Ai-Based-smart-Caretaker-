@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Smart Caretaker — Family & Caregiver Live Alert Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --card-border: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --danger: #ef4444;
+      --danger-dark: #b91c1c;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --primary: #3b82f6;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Ambient glow */
+    .ambient-glow {
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.5s ease;
+    }
+
+    body.emergency-active .ambient-glow {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.35) 0%, transparent 70%);
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #064e3b;
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .status-pill.disconnected {
+      background: #7f1d1d;
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .btn-audio-arm {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-audio-arm:hover {
+      background: #334155;
+    }
+
+    .btn-audio-arm.armed {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: white;
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* EMERGENCY HERO BANNER */
+    .emergency-hero-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .emergency-hero-card.normal {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, rgba(17, 24, 39, 0.95) 100%);
+    }
+
+    .emergency-hero-card.critical {
+      border-color: var(--danger);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.18) 0%, rgba(17, 24, 39, 0.98) 100%);
+      box-shadow: 0 0 50px rgba(239, 68, 68, 0.45);
+      animation: strobe 1.2s infinite alternate;
+    }
+
+    @keyframes strobe {
+      0% { border-color: #ef4444; box-shadow: 0 0 30px rgba(239, 68, 68, 0.3); }
+      100% { border-color: #f87171; box-shadow: 0 0 65px rgba(239, 68, 68, 0.7); }
+    }
+
+    .state-icon-large {
+      font-size: 3.5rem;
+      margin-bottom: 0.75rem;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    .state-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .emergency-hero-card.critical .state-title {
+      color: #fca5a5;
+    }
+
+    .emergency-hero-card.normal .state-title {
+      color: #6ee7b7;
+    }
+
+    .state-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 1.5rem auto;
+      line-height: 1.5;
+    }
+
+    /* METRICS TILES */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .metric-tile {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: left;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ACTION BUTTONS */
+    .action-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-respond-prime {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.9rem 2rem;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-respond-prime:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5);
+    }
+
+    .btn-ambulance {
+      background: #b91c1c;
+      border: 1px solid #ef4444;
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.9rem 1.6rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn-ambulance:hover {
+      background: #dc2626;
+    }
+
+    .btn-clear-alert {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.9rem 1.5rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-clear-alert:hover {
+      background: #334155;
+      color: white;
+    }
+
+    /* ACKNOWLEDGED PILL */
+    .ack-notice-card {
+      display: none;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      padding: 0.85rem 1.25rem;
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      color: #6ee7b7;
+      font-weight: 600;
+      font-size: 0.95rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RECENT DISPATCH LOGS */
+    .logs-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .logs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .logs-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-test-trigger {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-test-trigger:hover {
+      color: white;
+      border-color: #64748b;
+    }
+
+    .log-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: #0d131f;
+      border: 1px solid #1e293b;
+      font-size: 0.85rem;
+    }
+
+    .log-item.alert-log {
+      border-left: 3px solid #ef4444;
+    }
+
+    .log-item.ack-log {
+      border-left: 3px solid #10b981;
+    }
+
+    .log-time {
+      font-size: 0.75rem;
+      color: #64748b;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--card-border);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🛡️</div>
+      <div class="brand-text">
+        <h1>Smart Caretaker Alert Hub</h1>
+        <p>Family & Medical Responder Live Network (100% Standalone)</p>
+      </div>
+    </div>
+
+    <div class="header-pills">
+      <span class="status-pill" id="networkStatusPill">
+        <span class="pulse-dot"></span>
+        <span id="networkStatusText">Connected (Local Stream)</span>
+      </span>
+
+      <button type="button" class="btn-audio-arm armed" id="btnAudioArm" title="Click to test / mute alert sound">
+        <span>🔊 Alarm Siren: Ready</span>
+      </button>
+
+      <a href="/" target="_blank" style="color: #38bdf8; text-decoration: none; font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.8rem; border-radius: 8px; border: 1px solid #0369a1; background: rgba(3, 105, 161, 0.1);">
+        🏠 Open Elder Station ↗
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACTIVE EMERGENCY BANNER -->
+    <div class="emergency-hero-card normal" id="emergencyHeroCard">
+      <div class="state-icon-large" id="stateIcon">🛡️</div>
+      <h2 class="state-title" id="stateTitle">All Systems Normal</h2>
+      <p class="state-subtitle" id="stateSubtitle">
+        Patient station is actively monitored. Vision posture tracking and emergency sensors are running normally.
+      </p>
+
+      <div class="ack-notice-card" id="ackNoticeCard">
+        ✅ <strong>Caregiver Acknowledged:</strong> <span id="ackDetailsText">Priya Gowda is attending to Ramesh right now.</span>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-tile">
+          <div class="metric-label">Monitored Patient</div>
+          <div class="metric-value" id="valPatientName" style="font-size: 1.05rem;">Ramesh (Age 72)</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Room / Location</div>
+          <div class="metric-value" id="valRoomLocation" style="font-size: 1.05rem;">Living Room</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Live Posture</div>
+          <div class="metric-value" id="valLivePosture" style="color: #34d399;">Sitting (Normal)</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Last Ping</div>
+          <div class="metric-value" id="valLastPing" style="font-size: 0.95rem;">Just now</div>
+        </div>
+      </div>
+
+      <!-- Emergency Action Buttons (shown on alert) -->
+      <div class="action-row" id="actionRow" style="display: none;">
+        <button type="button" class="btn-respond-prime" id="btnAcknowledge">
+          <span>✅ I AM ATTENDING (ON MY WAY)</span>
+        </button>
+        <a href="tel:1066" class="btn-ambulance" id="btnAmbulance">
+          <span>🚑 CALL AMBULANCE (1066)</span>
+        </a>
+        <a href="https://maps.google.com/?q=12.9716,77.5946" target="_blank" class="btn-clear-alert" style="text-decoration: none;">
+          <span>📍 View GPS Location</span>
+        </a>
+        <button type="button" class="btn-clear-alert" id="btnClearAlert">
+          <span>🛡️ Clear / Patient Safe</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- LOGS / AUDIT TRAIL -->
+    <div class="logs-card">
+      <div class="logs-header">
+        <h3>📋 Local Network Dispatch Audit Ledger</h3>
+        <button type="button" class="btn-test-trigger" id="btnSimulateTest">⚡ Test Siren & Alert</button>
+      </div>
+      <div class="log-stream" id="logStream">
+        <div class="log-item">
+          <div>
+            <strong>🟢 Standalone Network Initialized</strong>
+            <div style="color: #64748b; font-size: 0.78rem;">Zero third-party dependencies • Local Caregiver Station Active</div>
+          </div>
+          <span class="log-time">Now</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Smart Caretaker Platform • Standalone Internal Emergency Alert Broadcast Network (Sender: <strong>VK-CARETAKER</strong>)
+  </footer>
+
+  <script>
+    // Audio Context Siren Synthesizer
+    let audioCtx = null;
+    let sirenOsc = null;
+    let sirenGain = null;
+    let sirenInterval = null;
+    let isSirenPlaying = false;
+    let audioArm = true;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioClass) audioCtx = new AudioClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function startSiren() {
+      if (!audioArm || isSirenPlaying) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        sirenOsc = ctx.createOscillator();
+        sirenGain = ctx.createGain();
+        sirenOsc.type = 'sawtooth';
+        sirenGain.gain.setValueAtTime(0.2, ctx.currentTime);
+        sirenOsc.connect(sirenGain);
+        sirenGain.connect(ctx.destination);
+        sirenOsc.start();
+        isSirenPlaying = true;
+
+        let high = false;
+        sirenInterval = setInterval(() => {
+          if (!sirenOsc || !ctx) return;
+          high = !high;
+          sirenOsc.frequency.setValueAtTime(high ? 980 : 640, ctx.currentTime);
+        }, 420);
+      } catch (e) {
+        console.warn("Siren start notice:", e);
+      }
+    }
+
+    function stopSiren() {
+      if (sirenInterval) {
+        clearInterval(sirenInterval);
+        sirenInterval = null;
+      }
+      if (sirenOsc) {
+        try { sirenOsc.stop(); sirenOsc.disconnect(); } catch (e) {}
+        sirenOsc = null;
+      }
+      isSirenPlaying = false;
+    }
+
+    function speakAlert(text) {
+      if (!window.speechSynthesis) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 1.0;
+        u.volume = 1.0;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function triggerVibration() {
+      if ('vibrate' in navigator) {
+        try {
+          navigator.vibrate([600, 200, 600, 200, 1000]);
+        } catch (e) {}
+      }
+    }
+
+    // UI Elements
+    const emergencyHeroCard = document.getElementById('emergencyHeroCard');
+    const stateIcon = document.getElementById('stateIcon');
+    const stateTitle = document.getElementById('stateTitle');
+    const stateSubtitle = document.getElementById('stateSubtitle');
+    const actionRow = document.getElementById('actionRow');
+    const ackNoticeCard = document.getElementById('ackNoticeCard');
+    const ackDetailsText = document.getElementById('ackDetailsText');
+    const valPatientName = document.getElementById('valPatientName');
+    const valRoomLocation = document.getElementById('valRoomLocation');
+    const valLivePosture = document.getElementById('valLivePosture');
+    const valLastPing = document.getElementById('valLastPing');
+    const logStream = document.getElementById('logStream');
+    const networkStatusPill = document.getElementById('networkStatusPill');
+    const networkStatusText = document.getElementById('networkStatusText');
+    const btnAudioArm = document.getElementById('btnAudioArm');
+    const btnAcknowledge = document.getElementById('btnAcknowledge');
+    const btnClearAlert = document.getElementById('btnClearAlert');
+    const btnSimulateTest = document.getElementById('btnSimulateTest');
+
+    if (btnAudioArm) {
+      btnAudioArm.addEventListener('click', () => {
+        getAudioContext();
+        audioArm = !audioArm;
+        if (audioArm) {
+          btnAudioArm.classList.add('armed');
+          btnAudioArm.innerHTML = '<span>🔊 Alarm Siren: Ready</span>';
+        } else {
+          btnAudioArm.classList.remove('armed');
+          btnAudioArm.innerHTML = '<span>🔇 Alarm Siren: Muted</span>';
+          stopSiren();
+        }
+      });
+    }
+
+    // Render Emergency State
+    function renderEmergencyState(data) {
+      valLastPing.textContent = new Date().toLocaleTimeString();
+
+      if (data && data.active) {
+        document.body.classList.add('emergency-active');
+        emergencyHeroCard.className = 'emergency-hero-card critical';
+        stateIcon.textContent = '🚨';
+        stateTitle.textContent = data.alert_type === 'fall' ? 'CRITICAL FALL DETECTED!' : 'EMERGENCY SOS ACTIVATED!';
+        stateSubtitle.textContent = `${data.patient || 'Ramesh'} has triggered an emergency in ${data.location || 'Living Room'}. Immediate caregiver attention required!`;
+        actionRow.style.display = 'flex';
+
+        valRoomLocation.textContent = data.location || 'Living Room';
+        valLivePosture.textContent = data.alert_type === 'fall' ? 'FALL DETECTED!' : 'EMERGENCY SOS';
+        valLivePosture.style.color = '#f87171';
+
+        if (data.acknowledged) {
+          ackNoticeCard.style.display = 'block';
+          ackDetailsText.textContent = `${data.acknowledged_by || 'Caregiver'} has acknowledged and is responding.`;
+          stopSiren();
+        } else {
+          ackNoticeCard.style.display = 'none';
+          startSiren();
+          triggerVibration();
+          speakAlert(`Emergency! Fall detected for ${data.patient || 'Ramesh'} in ${data.location || 'Living Room'}! Immediate assistance required!`);
+        }
+      } else {
+        document.body.classList.remove('emergency-active');
+        emergencyHeroCard.className = 'emergency-hero-card normal';
+        stateIcon.textContent = '🛡️';
+        stateTitle.textContent = 'All Systems Normal';
+        stateSubtitle.textContent = 'Patient station is actively monitored. Vision posture tracking and emergency sensors are running normally.';
+        actionRow.style.display = 'none';
+        ackNoticeCard.style.display = 'none';
+        valLivePosture.textContent = 'Sitting (Normal)';
+        valLivePosture.style.color = '#34d399';
+        stopSiren();
+      }
+    }
+
+    function appendLog(title, desc, isAlert = false, isAck = false) {
+      const item = document.createElement('div');
+      item.className = 'log-item' + (isAlert ? ' alert-log' : (isAck ? ' ack-log' : ''));
+      item.innerHTML = `
+        <div>
+          <strong>${title}</strong>
+          <div style="color: #64748b; font-size: 0.78rem;">${desc}</div>
+        </div>
+        <span class="log-time">${new Date().toLocaleTimeString()}</span>
+      `;
+      logStream.prepend(item);
+    }
+
+    // Acknowledge Action
+    if (btnAcknowledge) {
+      btnAcknowledge.addEventListener('click', async () => {
+        getAudioContext();
+        stopSiren();
+        try {
+          const res = await fetch('/api/emergency/acknowledge', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              responder: 'Priya Gowda (Primary Guardian)',
+              note: 'Attending to patient now in Living Room.'
+            })
+          });
+          const data = await res.json();
+          if (data && data.success) {
+            ackNoticeCard.style.display = 'block';
+            ackDetailsText.textContent = 'You have acknowledged this alert! Patient station has been notified that help is on the way.';
+            appendLog('✅ Caregiver Acknowledged Alert', 'Priya Gowda responding to Living Room', false, true);
+          }
+        } catch (err) {
+          console.warn("Acknowledge failed:", err);
+        }
+      });
+    }
+
+    // Clear Action
+    if (btnClearAlert) {
+      btnClearAlert.addEventListener('click', async () => {
+        getAudioContext();
+        try {
+          const res = await fetch('/api/emergency/clear', { method: 'POST' });
+          const data = await res.json();
+          if (data && data.success) {
+            renderEmergencyState({ active: false });
+            appendLog('🛡️ Emergency Cleared', 'Patient confirmed safe and steady', false, true);
+          }
+        } catch (err) {
+          console.warn("Clear failed:", err);
+        }
+      });
+    }
+
+    // Test Siren & Alert
+    if (btnSimulateTest) {
+      btnSimulateTest.addEventListener('click', () => {
+        getAudioContext();
+        startSiren();
+        triggerVibration();
+        speakAlert("Smart Caretaker alert siren test successful. Sound and voice are active!");
+        appendLog('⚡ Local Siren & Audio Test', 'Caregiver handset sound checked OK', false, true);
+        setTimeout(stopSiren, 2500);
+      });
+    }
+
+    // REAL-TIME SERVER-SENT EVENTS (SSE) STREAM
+    function connectSseStream() {
+      const sse = new EventSource('/api/emergency/events');
+
+      sse.onopen = () => {
+        networkStatusPill.className = 'status-pill';
+        networkStatusText.textContent = 'Connected (Real-Time SSE)';
+      };
+
+      sse.onmessage = (event) => {
+        try {
+          const payload = JSON.parse(event.data);
+          if (payload.type === 'init' && payload.active_emergency) {
+            renderEmergencyState(payload.active_emergency);
+          } else if (payload.type === 'emergency_alert') {
+            renderEmergencyState(payload.data);
+            appendLog(`🚨 ${payload.data.alert_type === 'fall' ? 'FALL DETECTED' : 'EMERGENCY SOS'}`, `${payload.data.patient} in ${payload.data.location}`, true);
+          } else if (payload.type === 'caregiver_acknowledged') {
+            renderEmergencyState(payload.data.emergency);
+            appendLog('✅ Caregiver Response Logged', `${payload.data.responder}: ${payload.data.note}`, false, true);
+          } else if (payload.type === 'emergency_cleared') {
+            renderEmergencyState({ active: false });
+            appendLog('🛡️ Alert Reset / Cleared', payload.data.note || 'Systems normal');
+          }
+        } catch (e) {}
+      };
+
+      sse.onerror = () => {
+        networkStatusPill.className = 'status-pill disconnected';
+        networkStatusText.textContent = 'Reconnecting...';
+        sse.close();
+        setTimeout(connectSseStream, 3000);
+      };
+    }
+
+    // Resilient Fallback Polling
+    async function pollActiveEmergency() {
+      try {
+        const res = await fetch('/api/emergency/active');
+        if (res.ok) {
+          const data = await res.json();
+          renderEmergencyState(data);
+        }
+      } catch (e) {}
+    }
+
+    // Startup
+    connectSseStream();
+    setInterval(pollActiveEmergency, 3500);
+    pollActiveEmergency();
+  </script>
+</body>
+</html>
