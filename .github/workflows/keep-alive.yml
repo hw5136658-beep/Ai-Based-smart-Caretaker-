@@ -1,0 +1,17 @@
+name: Keep Render Service Awake 24/7
+
+on:
+  schedule:
+    # Ping every 10 minutes so Render free tier never spins down after 15m inactivity
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Smart Caretaker AI health endpoint
+        run: |
+          status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 https://smart-caretaker-ai.onrender.com/healthz)
+          echo "Health check status: $status"
+          test "$status" -eq 200

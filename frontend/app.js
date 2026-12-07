@@ -4777,5 +4777,9 @@
     if (desktopAppContainer) desktopAppContainer.style.display = 'none';
   }
 
+  // 24/7 Keep-Alive Heartbeat (prevents Render instance spin-down while active)
+  setInterval(() => {
+    fetch('/healthz', { method: 'GET', cache: 'no-store' }).catch(() => {});
+  }, 5 * 60 * 1000);
 
 })();

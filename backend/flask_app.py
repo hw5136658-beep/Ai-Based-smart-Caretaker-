@@ -80,6 +80,11 @@ def index():
     """Serves Elder Care Station Dashboard."""
     return send_from_directory(app.static_folder, "index.html")
 
+@app.route("/healthz", methods=["GET", "HEAD"])
+def healthz():
+    """Lightweight 24/7 health check and keep-alive endpoint."""
+    return jsonify({"status": "ok", "service": "smart-caretaker-ai"}), 200
+
 @app.route("/<path:path>")
 def static_files(path):
     """Serves frontend static assets (CSS, JS, Images, caregiver.html)."""
